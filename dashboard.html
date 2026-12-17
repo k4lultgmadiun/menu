@@ -278,7 +278,7 @@
     @media print {
       @page { size: A4 portrait; margin: 12mm 14mm; }
       body { background: #fff !important; }
-      .layout-wrapper, .loading-overlay, .detail-alat-overlay, .sidebar-backdrop { display: none !important; }
+      .layout-wrapper, .loading-overlay, .detail-alat-overlay, .confirm-overlay, .sidebar-backdrop { display: none !important; }
       #printArea { display: block !important; width: 100%; }
       #printArea .ba-doc-sheet { border: none; padding: 0; border-radius: 0; }
     }
@@ -308,6 +308,29 @@
     .detail-alat-item { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 10px; }
     .detail-alat-label { font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; }
     .detail-alat-value { font-size: 0.86rem; overflow-wrap: anywhere; }
+
+    /* MODAL KONFIRMASI HAPUS */
+    .confirm-overlay {
+      position: fixed; inset: 0; z-index: 11000; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+      background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
+    }
+    .confirm-overlay.aktif { display: flex; }
+    .confirm-card {
+      width: min(410px, 100%); background: #fff; border-radius: 18px;
+      padding: 24px; text-align: center;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
+      animation: fadeIn 0.18s ease;
+    }
+    .confirm-icon-wrap {
+      width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 14px;
+      background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .confirm-title { font-size: 1.05rem; font-weight: 700; color: var(--ink-primary); margin-bottom: 6px; }
+    .confirm-desc { font-size: 0.84rem; color: var(--ink-secondary); margin-bottom: 20px; line-height: 1.5; }
+    .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+    .confirm-actions .btn { flex: 1; border-radius: 10px; font-weight: 600; font-size: 0.86rem; padding: 9px 14px; }
 
     .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 1035; }
     @media (max-width: 991.98px) {
@@ -869,6 +892,19 @@
     </div>
   </div>
 
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div id="modalConfirmHapus" class="confirm-overlay" onclick="if(event.target===this)tutupConfirmHapus(false)">
+    <div class="confirm-card">
+      <div class="confirm-icon-wrap">🗑</div>
+      <div id="confirmTitle" class="confirm-title">Hapus Data?</div>
+      <div id="confirmDesc" class="confirm-desc">Data yang sudah dihapus tidak dapat dikembalikan.</div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline-secondary" onclick="tutupConfirmHapus(false)">Batal</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmYa" onclick="tutupConfirmHapus(true)">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
   <div id="printArea"></div>
 
   <script>
@@ -882,6 +918,9 @@
     let daftarSeluruhAlat = [];
     let sortState = { key: 'no', dir: 'desc' };
 
+    // State Konfirmasi Hapus
+    let confirmResolver = null;
+
     // State Berita Acara
     let baRiwayatCache = [];
     let baSortState = { key: 'default', dir: 'asc' };
@@ -891,6 +930,23 @@
     let baActiveDetail = null;
     let baExistingPhotos = [];
     let baNewPhotos = [];
+
+    function tampilConfirmHapus(judul, pesanHtml) {
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        document.getElementById('confirmTitle').textContent = judul || 'Hapus Data?';
+        document.getElementById('confirmDesc').innerHTML = pesanHtml || 'Data yang sudah dihapus tidak dapat dikembalikan.';
+        document.getElementById('modalConfirmHapus').classList.add('aktif');
+      });
+    }
+
+    function tutupConfirmHapus(hasil) {
+      document.getElementById('modalConfirmHapus').classList.remove('aktif');
+      if (confirmResolver) {
+        confirmResolver(hasil);
+        confirmResolver = null;
+      }
+    }
 
     function bersihkanJikaKosong_(val) {
       const s = String(val || '').trim();
@@ -1179,7 +1235,12 @@
 
     async function hapusAlat(idx) {
       const r = daftarSeluruhAlat[idx];
-      if (!r || !confirm(`Hapus alat "${r.namaBarang}" (No. ${r.no})?`)) return;
+      if (!r) return;
+      const yakin = await tampilConfirmHapus(
+        'Hapus Data Alat?',
+        `Alat <strong>${esc(r.namaBarang)}</strong> (No. ${esc(r.no)}) akan dihapus permanen dari inventaris.`
+      );
+      if (!yakin) return;
       document.getElementById('loadingScreen').classList.add('active');
       try {
         const res = await callApi({ action: 'hapus_apd', rowNumber: r.rowNumber });
@@ -1860,7 +1921,11 @@
     }
 
     async function baHapusBaris(row, nomor) {
-      if (!confirm(`Hapus Berita Acara ${nomor}? Data & file di Drive akan dihapus permanen.`)) return;
+      const yakin = await tampilConfirmHapus(
+        'Hapus Berita Acara?',
+        `Berita Acara <strong>${esc(nomor)}</strong> beserta file foto dan TTD di Drive akan dihapus permanen.`
+      );
+      if (!yakin) return;
       document.getElementById('loadingScreen').classList.add('active');
       try {
         const res = await callApi({ action: 'hapus', row: Number(row) });
