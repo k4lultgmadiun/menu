@@ -1,433 +1,455 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Terpadu K3 & Berita Acara - ULTG Madiun</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Portal Terpadu K3 & Berita Acara - ULTG Madiun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #071e2b;
-      --bg-mid: #0e374c;
-      --card-bg: rgba(255, 255, 255, 0.96);
-      --primary: #0b2533;
-      --primary-hover: #143d52;
-      --accent: #00a896;
-      --accent-soft: #d6f5f0;
-      --danger: #e63946;
-      --danger-soft: #fde8ea;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
+      --bg-canvas: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --border-subtle: #e2e8f0;
+      --ring-accent: rgba(15, 118, 110, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    }
+    * { box-sizing: border-box; }
 
     body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(15, 118, 110, 0.08), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(217, 119, 6, 0.07), transparent 38%),
+        var(--bg-canvas);
+      color: var(--ink-primary);
+      padding: 28px 14px 48px;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 20% 20%, #134e63 0%, var(--bg-mid) 40%, var(--bg-dark) 100%);
-      padding: 20px;
-      overflow: hidden;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 16px 35px -18px rgba(15, 23, 42, 0.25);
+    }
+
+    .login-card.shake {
+      animation: shakeCard 0.4s ease-in-out;
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface-soft);
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      transition: all 0.18s ease;
+    }
+
+    .form-control:hover {
+      border-color: #cbd5e1;
+      background-color: #ffffff;
+    }
+
+    .form-control:focus {
+      background-color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--ring-accent);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--danger);
+      background-color: var(--danger-soft);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-accent:hover, .btn-accent:focus {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-accent:disabled {
+      opacity: 0.7;
+      transform: none;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    /* Alert Gagal Inline */
+    .alert-gagal-box {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .alert-gagal-box.show {
+      display: flex;
     }
 
     /* Toast Notifikasi Modern */
-    .toast-container {
+    .toast-container-k3 {
       position: fixed;
-      top: 24px;
-      right: 24px;
-      z-index: 9999;
+      top: 20px;
+      right: 20px;
+      z-index: 10050;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .toast {
+    .toast-k3 {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      min-width: 280px;
-      max-width: 360px;
-      padding: 14px 16px;
+      gap: 11px;
+      min-width: 270px;
+      max-width: 350px;
+      padding: 13px 15px;
       border-radius: 14px;
       background: #ffffff;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-subtle);
       border-left: 5px solid var(--danger);
+      box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.25);
       transform: translateX(120%);
       opacity: 0;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .toast.show {
+    .toast-k3.show {
       transform: translateX(0);
       opacity: 1;
     }
 
-    .toast.success {
+    .toast-k3.success {
       border-left-color: var(--accent);
     }
 
-    .toast-icon {
+    .toast-k3-icon {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      display: flex;
+      flex-shrink: 0;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 0.78rem;
       font-weight: 700;
-      flex-shrink: 0;
       background: var(--danger-soft);
       color: var(--danger);
     }
 
-    .toast.success .toast-icon {
+    .toast-k3.success .toast-k3-icon {
       background: var(--accent-soft);
-      color: #007f71;
+      color: var(--accent);
     }
 
-    .toast-body h4 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 2px;
-    }
-
-    .toast-body p {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Loading Screen Overlay */
+    /* Loading Screen */
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(7, 30, 43, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: none;
       align-items: center;
       justify-content: center;
-      z-index: 9000;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
+      padding: 20px;
     }
 
     .loading-overlay.active {
-      opacity: 1;
-      pointer-events: all;
+      display: flex;
     }
 
-    .loader-ring {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 4px solid rgba(255, 255, 255, 0.16);
+    .loading-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px 32px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.4);
+    }
+
+    .loading-spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--accent-soft);
       border-top-color: var(--accent);
-      animation: spin 0.85s linear infinite;
-      margin-bottom: 16px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: putarSpinner 0.8s linear infinite;
     }
 
-    .loading-text {
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-    }
+    @keyframes putarSpinner { to { transform: rotate(360deg); } }
 
-    .loading-sub {
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 12px;
-      margin-top: 4px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Card Login */
-    .login-card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--card-bg);
-      border-radius: 22px;
-      padding: 36px 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      transition: transform 0.2s ease;
-    }
-
-    .login-card.shake {
-      animation: shake 0.4s ease-in-out;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: #007f71;
-      font-size: 10.5px;
+    .loading-title {
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
     }
 
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 24px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .input-wrap {
-      position: relative;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 14px;
-      color: var(--text-main);
-      background: #f8fafc;
-      transition: all 0.2s ease;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: var(--accent);
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(0, 168, 150, 0.14);
-    }
-
-    input.invalid {
-      border-color: var(--danger);
-      background: #fffafb;
-    }
-
-    .toggle-pass {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-login {
-      width: 100%;
-      margin-top: 8px;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 8px 20px rgba(11, 37, 51, 0.22);
-    }
-
-    .btn-login:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-login:active {
-      transform: translateY(0);
-    }
-
-    .btn-login:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
+    .loading-desc {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin: 0;
     }
   </style>
 </head>
 <body>
 
   <!-- Loading Screen -->
-  <div class="loading-overlay" id="loadingOverlay">
-    <div class="loader-ring"></div>
-    <div class="loading-text">Memverifikasi Akun...</div>
-    <div class="loading-sub">Menghubungkan ke database Google Sheets</div>
+  <div id="loadingScreenInput" class="loading-overlay" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <div id="loadingTitleInput" class="loading-title">Memverifikasi Login...</div>
+      <p id="loadingDescInput" class="loading-desc">Mohon tunggu, sedang memeriksa NIP pada database Google Sheets.</p>
+    </div>
   </div>
 
-  <!-- Toast Notifikasi -->
-  <div class="toast-container" id="toastContainer"></div>
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container-k3"></div>
 
-  <!-- Form Login -->
-  <main class="login-card" id="loginCard">
-    <span class="badge">PT PLN (PERSERO) • ULTG MADIUN</span>
-    <h1>Portal Terpadu K3 & Berita Acara</h1>
-    <p class="subtitle">
-      Satu kali login untuk mengakses seluruh fitur <strong>Inventaris Alat K3</strong> dan <strong>Berita Acara</strong> dari satu database Google Sheets.
-    </p>
+  <!-- Halaman Login -->
+  <div id="halamanLogin" class="login-card">
+    <div class="hero-badge">
+      <span class="hero-dot"></span>
+      Login Sistem Inventaris K3
+    </div>
+    <h1 class="h4 fw-bold mb-1">Masuk Aplikasi K3</h1>
+    <p class="text-muted small mb-4">Gunakan NIP sebagai User dan Password sesuai data sheet <strong>user</strong>.</p>
 
-    <form id="loginForm" autocomplete="off">
-      <div class="form-group">
-        <label for="nip">NIP</label>
-        <div class="input-wrap">
-          <input type="text" id="nip" placeholder="Contoh: 9112020P3Y" required />
+    <div id="alertGagalBox" class="alert-gagal-box" role="alert">
+      <span style="font-weight:700;">!</span>
+      <span id="alertGagalTeks"></span>
+    </div>
+
+    <form id="formLoginNip" onsubmit="tanganiLoginNip(event)" autocomplete="off">
+      <div class="mb-3">
+        <label for="loginNip" class="form-label">User / NIP</label>
+        <input type="text" id="loginNip" class="form-control" placeholder="Contoh: 0022449ZY" required>
+      </div>
+      <div class="mb-3">
+        <label for="loginPassword" class="form-label">Password (NIP)</label>
+        <div class="position-relative">
+          <input type="password" id="loginPassword" class="form-control pe-5" placeholder="Masukkan NIP" required>
+          <button type="button" id="btnTogglePass" class="toggle-pass-btn" onclick="toggleLihatPassword()">Lihat</button>
         </div>
       </div>
-
-      <div class="form-group">
-        <label for="password">Password</label>
-        <div class="input-wrap">
-          <input type="password" id="password" placeholder="Masukkan Password" required />
-          <button type="button" class="toggle-pass" id="togglePass">Lihat</button>
-        </div>
-      </div>
-
-      <button type="submit" class="btn-login" id="btnSubmit">Masuk</button>
+      <button type="submit" id="btnLoginSubmit" class="btn btn-accent w-100 py-2">Login</button>
     </form>
-  </main>
+  </div>
 
   <script>
-    // GANTI dengan URL Web App Google Apps Script Anda
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZTlSkqEx4xMVNIv96optV7ZerR7fmrWg3aHtEuTRaJl6LPAQZZLBt6MQ29vVMriJj3g/exec";
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwZTlSkqEx4xMVNIv96optV7ZerR7fmrWg3aHtEuTRaJl6LPAQZZLBt6MQ29vVMriJj3g/exec';
+    const SESI_LOGIN_STORAGE_KEY = 'k3_madiun_user_session_v1';
 
-    const loginForm = document.getElementById("loginForm");
-    const loginCard = document.getElementById("loginCard");
-    const loadingOverlay = document.getElementById("loadingOverlay");
-    const btnSubmit = document.getElementById("btnSubmit");
-    const nipInput = document.getElementById("nip");
-    const passInput = document.getElementById("password");
-    const togglePass = document.getElementById("togglePass");
-    const toastContainer = document.getElementById("toastContainer");
+    function toggleLihatPassword() {
+      const passEl = document.getElementById('loginPassword');
+      const btn = document.getElementById('btnTogglePass');
+      const isPass = passEl.type === 'password';
+      passEl.type = isPass ? 'text' : 'password';
+      btn.textContent = isPass ? 'Tutup' : 'Lihat';
+    }
 
-    // Toggle lihat/sembunyikan password
-    togglePass.addEventListener("click", () => {
-      const isPassword = passInput.type === "password";
-      passInput.type = isPassword ? "text" : "password";
-      togglePass.textContent = isPassword ? "Tutup" : "Lihat";
-    });
+    function tampilkanLoading(aktif, judul = 'Memverifikasi Login...', desc = 'Mohon tunggu, sedang memeriksa NIP pada database Google Sheets.') {
+      const overlay = document.getElementById('loadingScreenInput');
+      document.getElementById('loadingTitleInput').textContent = judul;
+      document.getElementById('loadingDescInput').textContent = desc;
+      overlay.classList.toggle('active', aktif);
+    }
 
-    // Fungsi Notifikasi Toast Modern
-    function showToast(title, message, type = "error") {
-      const toast = document.createElement("div");
-      toast.className = `toast ${type}`;
+    function tampilkanToast(judul, pesan, tipe = 'error') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast-k3 ${tipe}`;
       toast.innerHTML = `
-        <div class="toast-icon">${type === "success" ? "✓" : "!"}</div>
-        <div class="toast-body">
-          <h4>${title}</h4>
-          <p>${message}</p>
+        <div class="toast-k3-icon">${tipe === 'success' ? '✓' : '!'}</div>
+        <div>
+          <div class="fw-bold" style="font-size:0.84rem;color:#0f172a;">${judul}</div>
+          <div style="font-size:0.78rem;color:#475569;line-height:1.35;">${pesan}</div>
         </div>
       `;
-      toastContainer.appendChild(toast);
-
-      requestAnimationFrame(() => toast.classList.add("show"));
-
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
       setTimeout(() => {
-        toast.classList.remove("show");
+        toast.classList.remove('show');
         setTimeout(() => toast.remove(), 350);
-      }, 4000);
+      }, 4200);
     }
 
-    function setLoading(state) {
-      loadingOverlay.classList.toggle("active", state);
-      btnSubmit.disabled = state;
+    function tampilkanGagal(pesan) {
+      const card = document.getElementById('halamanLogin');
+      const box = document.getElementById('alertGagalBox');
+      const teks = document.getElementById('alertGagalTeks');
+      const nipEl = document.getElementById('loginNip');
+      const passEl = document.getElementById('loginPassword');
+
+      teks.textContent = pesan;
+      box.classList.add('show');
+      nipEl.classList.add('is-invalid');
+      passEl.classList.add('is-invalid');
+
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+
+      tampilkanToast('Login Gagal', pesan, 'error');
     }
 
-    function triggerShake() {
-      loginCard.classList.remove("shake");
-      void loginCard.offsetWidth; // restart animasi
-      loginCard.classList.add("shake");
+    function resetError() {
+      document.getElementById('alertGagalBox').classList.remove('show');
+      document.getElementById('loginNip').classList.remove('is-invalid');
+      document.getElementById('loginPassword').classList.remove('is-invalid');
     }
 
-    loginForm.addEventListener("submit", async (e) => {
+    async function tanganiLoginNip(e) {
       e.preventDefault();
-      nipInput.classList.remove("invalid");
-      passInput.classList.remove("invalid");
+      resetError();
 
-      const nip = nipInput.value.trim();
-      const password = passInput.value.trim();
+      const nip = (document.getElementById('loginNip').value || '').trim();
+      const password = (document.getElementById('loginPassword').value || '').trim();
+      const btn = document.getElementById('btnLoginSubmit');
 
       if (!nip || !password) {
-        showToast("Input Belum Lengkap", "Mohon isi NIP dan Password terlebih dahulu.");
-        triggerShake();
+        tampilkanGagal('NIP dan Password wajib diisi.');
         return;
       }
 
-      setLoading(true);
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      tampilkanLoading(true);
 
       try {
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({ nip, password }),
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ nip, password })
         });
 
-        const result = await response.json();
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (err) {
+          throw new Error('Respons server bukan JSON valid. Pastikan Deployment Apps Script versi terbaru dan akses Anyone.');
+        }
 
-        if (result.status === "success") {
-          showToast("Login Berhasil", `Selamat datang, ${result.nama}!`, "success");
-          // Simpan sesi user
-          sessionStorage.setItem("user_nip", result.nip);
-          sessionStorage.setItem("user_nama", result.nama);
+        if (data.status === 'success') {
+          const userData = {
+            nip: data.nip,
+            nama: data.nama,
+            pusat: data.pusat,
+            uit: data.uit,
+            upt: data.upt,
+            ultg: data.ultg,
+            jabatan: data.jabatan
+          };
+          localStorage.setItem(SESI_LOGIN_STORAGE_KEY, JSON.stringify(userData));
+          tampilkanToast('Login Berhasil', `Selamat datang, ${data.nama || data.nip}!`, 'success');
+          tampilkanLoading(true, 'Login Berhasil!', 'Membuka halaman menu utama...');
 
           setTimeout(() => {
-            // Arahkan ke halaman menu utama Anda
-            window.location.href = "dashboard.html";
-          }, 900);
+            // Sesuaikan nama file tujuan di GitHub Pages Anda
+            window.location.href = 'dashboard.html';
+          }, 850);
         } else {
-          setLoading(false);
-          nipInput.classList.add("invalid");
-          passInput.classList.add("invalid");
-          triggerShake();
-          showToast("Akses Ditolak", result.message || "NIP atau Password tidak cocok.");
+          tampilkanLoading(false);
+          btn.disabled = false;
+          btn.textContent = 'Login';
+          tampilkanGagal(data.message || 'NIP atau Password salah.');
         }
-      } catch (error) {
-        setLoading(false);
-        triggerShake();
-        showToast("Koneksi Gagal", "Tidak dapat terhubung ke server database. Coba beberapa saat lagi.");
+      } catch (err) {
+        tampilkanLoading(false);
+        btn.disabled = false;
+        btn.textContent = 'Login';
+        tampilkanGagal('Gagal terhubung ke server: ' + err.message);
       }
-    });
+    }
   </script>
 </body>
 </html>
