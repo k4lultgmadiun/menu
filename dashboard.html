@@ -173,11 +173,43 @@
       border: 1px solid #cbd5e1; border-left: 4px solid var(--accent);
       border-radius: 14px; padding: 16px 18px; margin-top: 12px;
     }
-    .preview-box {
-      margin-top: 10px; display: none; align-items: center; gap: 12px;
-      padding: 10px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border-subtle);
+
+    .photo-picker-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .preview-box img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-subtle); }
+    .photo-picker-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+    .photo-picker-btn.btn-kamera {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(15, 118, 110, 0.38);
+    }
+    .photo-picker-btn.btn-kamera:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .photo-picker-btn.btn-galeri {
+      background: #f8fafc;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+    .photo-picker-btn.btn-galeri:hover {
+      background: #e2e8f0;
+      color: var(--ink-primary);
+    }
 
     .kpi-card { background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; height: 100%; }
     .kpi-label { font-size: 0.74rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
@@ -563,7 +595,7 @@
                   <span class="section-num">4</span>
                   <div>
                     <h2 class="section-title">Foto &amp; Kondisi Alat</h2>
-                    <p class="section-desc">Upload foto otomatis dikompres &amp; disimpan ke folder Google Drive Anda</p>
+                    <p class="section-desc">Ambil foto dari kamera atau pilih banyak gambar dari galeri</p>
                   </div>
                 </div>
                 <div class="row g-3">
@@ -578,14 +610,18 @@
                   </div>
                   <div class="col-md-6"><label class="form-label">Keterangan</label><input type="text" id="keterangan" class="form-control"></div>
                   <div class="col-12">
-                    <label class="form-label">Foto Alat (Opsional — kosongkan saat edit jika tidak ingin ganti foto)</label>
-                    <input type="file" id="fotoFile" accept="image/*" class="form-control" onchange="tampilkanPreviewFoto()">
-                    <div id="previewFotoBox" class="preview-box">
-                      <img id="previewFotoImg" src="" alt="Preview">
-                      <div>
-                        <div id="previewFotoNama" class="small fw-semibold"></div>
-                        <div class="text-muted" style="font-size: 0.75rem;">Otomatis diunggah ke Google Drive saat disimpan</div>
-                      </div>
+                    <label class="form-label">
+                      Foto Alat
+                      <span id="apdPhotoQuotaBadge" class="badge bg-info-subtle text-primary ms-1">0 / 10 foto</span>
+                    </label>
+                    <input type="file" id="fotoKamera" accept="image/*" capture="environment" class="d-none" onchange="apdOnPhotosSelected(event)">
+                    <input type="file" id="fotoGaleri" accept="image/*" multiple class="d-none" onchange="apdOnPhotosSelected(event)">
+                    <div class="photo-picker-actions">
+                      <label for="fotoKamera" class="photo-picker-btn btn-kamera">📷 Kamera</label>
+                      <label for="fotoGaleri" class="photo-picker-btn btn-galeri">🖼️ Galeri</label>
+                    </div>
+                    <div id="apdPhotosWrap" class="mt-2" style="display:none;">
+                      <div id="apdPhotosGrid" class="ba-photo-grid"></div>
                     </div>
                   </div>
                 </div>
@@ -806,7 +842,12 @@
                     Tambah Foto Baru
                     <span id="baPhotoQuotaBadge" class="badge bg-info-subtle text-primary ms-1">0 / 20 foto</span>
                   </label>
-                  <input type="file" id="baFotos" accept="image/*" multiple class="form-control" onchange="baOnNewPhotosSelected(event)">
+                  <input type="file" id="baFotosKamera" accept="image/*" capture="environment" class="d-none" onchange="baOnNewPhotosSelected(event)">
+                  <input type="file" id="baFotosGaleri" accept="image/*" multiple class="d-none" onchange="baOnNewPhotosSelected(event)">
+                  <div class="photo-picker-actions">
+                    <label for="baFotosKamera" class="photo-picker-btn btn-kamera">📷 Kamera</label>
+                    <label for="baFotosGaleri" class="photo-picker-btn btn-galeri">🖼️ Galeri</label>
+                  </div>
                 </div>
                 <div id="baNewPhotosWrap" class="mt-2" style="display:none;">
                   <label class="form-label">Preview Foto Baru</label>
@@ -928,6 +969,10 @@
     let daftarSeluruhAlat = [];
     let sortState = { key: 'no', dir: 'desc' };
 
+    // State Foto APD (banyak gambar)
+    let apdPhotos = [];
+    const APD_MAX_PHOTOS = 10;
+
     // State Konfirmasi Hapus
     let confirmResolver = null;
 
@@ -1003,7 +1048,6 @@
         if (scopeMode === 'ONLY_MINE') return !aGi;
         return true;
       }
-      // Level GI: hanya tampilkan alat yang berada di GI milik user
       if (u.ultg && aUltg !== u.ultg) return false;
       return u.gis.includes(aGi);
     }
@@ -1213,17 +1257,55 @@
       if (res.status === 'success') muatMasterBarang(nama);
     }
 
-    function tampilkanPreviewFoto() {
-      const file = document.getElementById('fotoFile').files[0];
-      const box = document.getElementById('previewFotoBox');
-      if (!file) { box.style.display = 'none'; return; }
-      const r = new FileReader();
-      r.onload = e => {
-        document.getElementById('previewFotoImg').src = e.target.result;
-        document.getElementById('previewFotoNama').textContent = file.name;
-        box.style.display = 'flex';
-      };
-      r.readAsDataURL(file);
+    // MULTI FOTO INPUT ALAT (KAMERA / GALERI)
+    function apdUpdatePhotoQuota() {
+      document.getElementById('apdPhotoQuotaBadge').textContent = `${apdPhotos.length} / ${APD_MAX_PHOTOS} foto`;
+    }
+
+    function apdOnPhotosSelected(e) {
+      const files = Array.from(e.target.files || []);
+      const sisa = APD_MAX_PHOTOS - apdPhotos.length;
+      if (sisa <= 0) {
+        alert(`Maksimal ${APD_MAX_PHOTOS} foto per alat.`);
+        e.target.value = '';
+        return;
+      }
+      files.slice(0, sisa).forEach(file => {
+        apdPhotos.push({ file, url: URL.createObjectURL(file), nama: file.name });
+      });
+      e.target.value = '';
+      apdRenderPhotos();
+    }
+
+    function apdRemovePhoto(i) {
+      if (apdPhotos[i]?.url) URL.revokeObjectURL(apdPhotos[i].url);
+      apdPhotos.splice(i, 1);
+      apdRenderPhotos();
+    }
+
+    function apdClearPhotos() {
+      apdPhotos.forEach(p => { if (p.url) URL.revokeObjectURL(p.url); });
+      apdPhotos = [];
+      apdRenderPhotos();
+    }
+
+    function apdRenderPhotos() {
+      apdUpdatePhotoQuota();
+      const wrap = document.getElementById('apdPhotosWrap');
+      const grid = document.getElementById('apdPhotosGrid');
+      if (!apdPhotos.length) {
+        wrap.style.display = 'none';
+        grid.innerHTML = '';
+        return;
+      }
+      wrap.style.display = 'block';
+      grid.innerHTML = apdPhotos.map((p, i) => `
+        <div class="ba-photo-item new-item">
+          <img src="${p.url}" alt="${esc(p.nama)}">
+          <div class="small text-truncate mt-1">${esc(p.nama)}</div>
+          <button type="button" class="btn btn-sm btn-outline-danger py-0 mt-1" onclick="apdRemovePhoto(${i})">Hapus</button>
+        </div>
+      `).join('');
     }
 
     function cekDuplikasiLangsung() {
@@ -1287,6 +1369,7 @@
     function mulaiEditAlat(idx) {
       const r = daftarSeluruhAlat[idx];
       if (!r) return;
+      apdClearPhotos();
       document.getElementById('editRowNumber').value = r.rowNumber || '';
       document.getElementById('editFotoUrlLama').value = r.fotoUrl || '';
       document.getElementById('pusat').value = r.pusat || '';
@@ -1332,7 +1415,7 @@
       document.getElementById('bannerModeEdit').classList.remove('d-flex');
       document.getElementById('btnSubmitForm').textContent = 'Simpan Data Alat';
       document.getElementById('formAlatK3').reset();
-      document.getElementById('previewFotoBox').style.display = 'none';
+      apdClearPhotos();
       terapkanHierarkiUnitUser();
     }
 
@@ -1357,9 +1440,16 @@
       if (cekDuplikasiLangsung()) return;
       document.getElementById('loadingScreen').classList.add('active');
       try {
-        let fotoBase64 = '', fotoName = '';
-        const f = document.getElementById('fotoFile').files[0];
-        if (f) { fotoBase64 = await kompresGambarKeBase64_(f); fotoName = f.name.replace(/\.[^.]+$/, '.jpg'); }
+        const fotos = [];
+        for (const p of apdPhotos) {
+          fotos.push({
+            base64: await kompresGambarKeBase64_(p.file),
+            name: p.nama.replace(/\.[^.]+$/, '.jpg')
+          });
+        }
+        const fotoBase64 = fotos.length ? fotos[0].base64 : '';
+        const fotoName = fotos.length ? fotos[0].name : '';
+
         const editRow = document.getElementById('editRowNumber').value;
         const isEdit = !!editRow;
         const res = await callApi({
@@ -1376,7 +1466,7 @@
           tahunProduksi: document.getElementById('tahunProduksi').value, exp: document.getElementById('exp').value,
           userManual: document.getElementById('userManual').value, kalibrasi: document.getElementById('kalibrasi').value,
           kondisi: document.getElementById('kondisi').value, keterangan: document.getElementById('keterangan').value,
-          fotoBase64, fotoName
+          fotoBase64, fotoName, fotos
         });
         const st = document.getElementById('statusSubmit');
         st.className = res.status === 'success' ? 'small fw-semibold text-success' : 'small fw-semibold text-danger';
