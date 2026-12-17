@@ -430,7 +430,7 @@
               <div class="info-box"><div class="info-label">NIP</div><div class="info-value" id="detailNip">-</div></div>
               <div class="info-box"><div class="info-label">Jabatan</div><div class="info-value" id="detailJabatan">-</div></div>
               <div class="info-box"><div class="info-label">Unit</div><div class="info-value" id="detailUnit">-</div></div>
-              <div class="info-box"><div class="info-label">Role</div><div class="info-value" id="detailRole">-</div></div>
+              <div class="info-box"><div class="info-label">Gardu Induk</div><div class="info-value" id="detailGi">-</div></div>
             </div>
           </div>
         </section>
@@ -475,9 +475,13 @@
                 <div class="row g-3 mb-3">
                   <div class="col-md-4 col-lg-2"><label class="form-label">Pusat</label><input type="text" id="pusat" class="form-control"></div>
                   <div class="col-md-4 col-lg-2"><label class="form-label">Unit Induk</label><input type="text" id="unitInduk" class="form-control"></div>
-                  <div class="col-md-4 col-lg-3"><label class="form-label">Unit Pelaksana</label><input type="text" id="unitPelaksana" class="form-control"></div>
+                  <div class="col-md-4 col-lg-2"><label class="form-label">Unit Pelaksana</label><input type="text" id="unitPelaksana" class="form-control"></div>
                   <div class="col-md-6 col-lg-3"><label class="form-label">Unit Layanan</label><input type="text" id="unitLayanan" class="form-control"></div>
-                  <div class="col-md-6 col-lg-2"><label class="form-label">Gardu Induk</label><input type="text" id="garduInduk" class="form-control" value="-"></div>
+                  <div class="col-md-6 col-lg-3">
+                    <label class="form-label">Gardu Induk</label>
+                    <select id="garduIndukSelect" class="form-select" style="display:none;" onchange="document.getElementById('garduInduk').value = this.value;"></select>
+                    <input type="text" id="garduInduk" class="form-control" value="-">
+                  </div>
                 </div>
 
                 <label class="form-label">Nama Barang (Standar) *</label>
@@ -990,10 +994,9 @@
         if (scopeMode === 'ONLY_MINE') return !aUltg && !aGi;
         return true;
       }
-      // Level ULTG
       if (aUltg !== u.ultg) return false;
-      if (scopeMode === 'ONLY_MINE') return !aGi; // Hanya alat di kantor ULTG (tanpa GI)
-      return true; // Alat ULTG + semua GI di bawahnya
+      if (scopeMode === 'ONLY_MINE') return !aGi;
+      return true;
     }
 
     function getAlatSesuaiScope_() {
@@ -1018,20 +1021,46 @@
       const uit   = bersihkanJikaKosong_(userAktif.uit);
       const upt   = bersihkanJikaKosong_(userAktif.upt);
       const ultg  = bersihkanJikaKosong_(userAktif.ultg || userAktif.unit);
+      const giRaw = bersihkanJikaKosong_(userAktif.gi);
 
       const fPusat = document.getElementById('pusat');
       const fUit   = document.getElementById('unitInduk');
       const fUpt   = document.getElementById('unitPelaksana');
       const fUltg  = document.getElementById('unitLayanan');
       const fGi    = document.getElementById('garduInduk');
+      const fGiSel = document.getElementById('garduIndukSelect');
 
       fPusat.value = ''; fUit.value = ''; fUpt.value = ''; fUltg.value = ''; fGi.value = '-';
 
       const adalahPusat = (!uit && !upt && !ultg) || (String(userAktif.nama || '').toUpperCase().includes('PUSAT') && !uit);
-      if (adalahPusat) { fPusat.value = pusat || 'PLN Pusat'; return; }
-      if (uit && !upt && !ultg) { fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit; return; }
-      if (upt && !ultg) { fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit; fUpt.value = upt; return; }
-      fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit; fUpt.value = upt; fUltg.value = ultg;
+      if (adalahPusat) {
+        fPusat.value = pusat || 'PLN Pusat';
+      } else if (uit && !upt && !ultg) {
+        fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit;
+      } else if (upt && !ultg) {
+        fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit; fUpt.value = upt;
+      } else {
+        fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit; fUpt.value = upt; fUltg.value = ultg;
+      }
+
+      const daftarGi = giRaw ? giRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+      if (daftarGi.length > 1) {
+        fGiSel.innerHTML =
+          `<option value="-">- (Kantor ULTG)</option>` +
+          daftarGi.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+        fGiSel.value = daftarGi[0];
+        fGi.value = daftarGi[0];
+        fGiSel.style.display = 'block';
+        fGi.style.display = 'none';
+      } else if (daftarGi.length === 1) {
+        fGiSel.style.display = 'none';
+        fGi.style.display = 'block';
+        fGi.value = daftarGi[0];
+      } else {
+        fGiSel.style.display = 'none';
+        fGi.style.display = 'block';
+        fGi.value = '-';
+      }
     }
 
     function cekSesiLogin() {
@@ -1048,13 +1077,12 @@
         document.getElementById('detailNip').textContent = userAktif.nip || '-';
         document.getElementById('detailJabatan').textContent = userAktif.jabatan || '-';
         document.getElementById('detailUnit').textContent = unitText;
-        document.getElementById('detailRole').textContent = userAktif.role || '-';
+        document.getElementById('detailGi').textContent = userAktif.gi || '-';
 
         terapkanHierarkiUnitUser();
         muatMasterBarang();
         muatSemuaDataAPD();
 
-        // Inisialisasi Berita Acara
         document.getElementById('baTanggal').valueAsDate = new Date();
         baUpdateTanggalPreview();
         baAddSigner(); baAddSigner();
@@ -1104,7 +1132,7 @@
     }
 
     // =========================================================================
-    // BAGIAN INVENTARIS APD / K3
+    // INVENTARIS APD / K3
     // =========================================================================
     const CONTOH_AUTO = [
       'Nama Barang: Full Body Harness | Merk: Petzl | Tipe: Newton | Serial Number: SN-K3-001 | Made In: Prancis | Berat: 1.1 kg | Tahun Perolehan: 2025 | Tahun Produksi: 2024 | Exp: 31/12/2028 | Kondisi: Baik | Keterangan: Lemari APD',
@@ -1256,6 +1284,12 @@
       document.getElementById('unitPelaksana').value = r.unitPelaksana || '';
       document.getElementById('unitLayanan').value = r.unitLayanan || '';
       document.getElementById('garduInduk').value = r.garduInduk || '-';
+      const giSel = document.getElementById('garduIndukSelect');
+      if (giSel && giSel.style.display !== 'none') {
+        const valEdit = r.garduInduk || '-';
+        if (!Array.from(giSel.options).some(o => o.value === valEdit)) giSel.add(new Option(valEdit, valEdit));
+        giSel.value = valEdit;
+      }
       document.getElementById('namaBarang').value = r.namaBarang || '';
       document.getElementById('merk').value = r.merk || '';
       document.getElementById('tipe').value = r.tipe || '';
@@ -1501,7 +1535,7 @@
     }
 
     // =========================================================================
-    // BAGIAN BERITA ACARA (NATIVE)
+    // BERITA ACARA (NATIVE)
     // =========================================================================
     function baFormatTanggalIndo(dateStr) {
       const raw = String(dateStr || '').trim();
