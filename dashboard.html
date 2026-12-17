@@ -19,6 +19,7 @@
       --ink-muted: #64748b;
       --accent: #0f766e;
       --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
       --border-subtle: #e2e8f0;
       --ring-accent: rgba(15, 118, 110, 0.16);
       --sidebar-width: 270px;
@@ -39,6 +40,7 @@
 
     .layout-wrapper { display: flex; min-height: 100vh; }
 
+    /* SIDEBAR */
     .sidebar {
       width: var(--sidebar-width);
       background: linear-gradient(180deg, #0f172a 0%, #113636 100%);
@@ -57,7 +59,6 @@
       padding: 20px 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-
     .pln-logo-box {
       width: 40px; height: 40px; border-radius: 10px;
       background: #ffffff; padding: 4px;
@@ -92,7 +93,8 @@
     .submenu-list.open { display: block; }
 
     .submenu-btn {
-      width: 100%; display: block; padding: 8px 12px; border: none; border-radius: 8px;
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border: none; border-radius: 8px;
       background: transparent; color: rgba(255, 255, 255, 0.72);
       font-size: 0.81rem; font-weight: 500; text-align: left; cursor: pointer; margin-bottom: 2px;
     }
@@ -106,6 +108,7 @@
     .user-mini-name { font-size: 0.84rem; font-weight: 700; color: #ffffff; }
     .user-mini-nip { font-size: 0.72rem; color: rgba(255, 255, 255, 0.68); margin-top: 2px; }
 
+    /* MAIN AREA */
     .main-area { flex: 1; margin-left: var(--sidebar-width); display: flex; flex-direction: column; min-width: 0; }
     .topbar {
       background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);
@@ -120,15 +123,39 @@
 
     .content-container { padding: 24px; max-width: 1180px; width: 100%; }
     .panel-card {
-      background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 16px;
-      padding: 24px; box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.12); margin-bottom: 20px;
+      background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px;
+      padding: 24px; box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.15); margin-bottom: 20px;
     }
 
     .page-view { display: none; animation: fadeIn 0.2s ease; }
     .page-view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .form-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary); margin-bottom: 4px; }
+    /* KOMPONEN APD LENGKAP */
+    .quick-fill-box {
+      background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .quick-fill-textarea { min-height: 54px; max-height: 150px; font-size: 0.82rem; resize: vertical; }
+
+    .section-block { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px dashed var(--border-subtle); }
+    .section-block:last-of-type { border-bottom: none; margin-bottom: 8px; padding-bottom: 8px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .section-num {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      font-size: 0.8rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .section-title { font-size: 0.98rem; font-weight: 700; color: var(--ink-primary); margin: 0; }
+    .section-desc { font-size: 0.78rem; color: var(--ink-muted); margin: 0; }
+
+    .form-label { font-size: 0.81rem; font-weight: 600; color: var(--ink-secondary); margin-bottom: 5px; }
     .form-control, .form-select {
       border-radius: 10px; border: 1px solid var(--border-subtle);
       background-color: var(--surface-soft); font-size: 0.86rem; padding: 8px 12px;
@@ -137,11 +164,31 @@
       background-color: #ffffff; border-color: var(--accent); box-shadow: 0 0 0 3.5px var(--ring-accent);
     }
 
-    .btn-accent {
-      background-color: var(--accent); border-color: var(--accent);
-      color: #ffffff; font-weight: 600; border-radius: 10px;
-    }
+    .btn-accent { background-color: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; border-radius: 10px; }
     .btn-accent:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+    .btn-outline-accent { color: var(--accent); border-color: rgba(15, 118, 110, 0.35); background: var(--accent-soft); }
+    .btn-outline-accent:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .master-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1; border-left: 4px solid var(--accent);
+      border-radius: 14px; padding: 16px 18px; margin-top: 12px;
+    }
+    .preview-box {
+      margin-top: 10px; display: none; align-items: center; gap: 12px;
+      padding: 10px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border-subtle);
+    }
+    .preview-box img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-subtle); }
+
+    .kpi-card { background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; height: 100%; }
+    .kpi-label { font-size: 0.74rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; color: var(--ink-primary); line-height: 1.2; }
+
+    .dash-bar-row { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; gap: 10px; align-items: center; margin: 11px 0; font-size: .78rem; }
+    .dash-bar-track { height: 10px; border-radius: 99px; background: #e8eef2; overflow: hidden; }
+    .dash-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#0f766e,#14b8a6); }
+    .dash-alert-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border-subtle); font-size:.82rem; }
+    .dash-alert-row:last-child { border-bottom:0; }
 
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
     .info-box { background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; }
@@ -152,7 +199,35 @@
       font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em;
       color: var(--ink-secondary); background-color: var(--surface-soft); white-space: nowrap;
     }
-    .table-custom td { font-size: 0.81rem; vertical-align: middle; }
+    .table-custom td { font-size: 0.82rem; vertical-align: middle; }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px); z-index: 9999; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .loading-overlay.active { display: flex; }
+    .loading-card { background: var(--surface); border-radius: 18px; padding: 28px 32px; max-width: 360px; width: 100%; text-align: center; }
+    .loading-spinner { width: 44px; height: 44px; border: 4px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; margin: 0 auto 14px; animation: putar 0.8s linear infinite; }
+    @keyframes putar { to { transform: rotate(360deg); } }
+
+    /* Modal Detail Alat */
+    .detail-alat-overlay {
+      position: fixed; inset: 0; z-index: 10000; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px);
+    }
+    .detail-alat-overlay.aktif { display: flex; }
+    .detail-alat-modal { width: min(920px, 100%); max-height: 92vh; overflow: auto; background: #fff; border-radius: 18px; }
+    .detail-alat-header { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; color: #fff; background: linear-gradient(135deg, #0f172a, #134e4a); }
+    .detail-alat-body { padding: 20px; }
+    .detail-alat-foto-wrap { display: flex; align-items: center; justify-content: center; min-height: 160px; margin-bottom: 18px; padding: 10px; border: 1px solid var(--border-subtle); border-radius: 12px; background: #f8fafc; }
+    .detail-alat-foto { max-width: 100%; max-height: 460px; object-fit: contain; border-radius: 8px; }
+    .detail-alat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .detail-alat-item { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 10px; }
+    .detail-alat-label { font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; }
+    .detail-alat-value { font-size: 0.86rem; overflow-wrap: anywhere; }
 
     .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 1035; }
     @media (max-width: 991.98px) {
@@ -162,10 +237,19 @@
       .main-area { margin-left: 0; }
       .btn-mobile-menu { display: inline-flex; align-items: center; }
       .content-container { padding: 16px; }
+      .detail-alat-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
+  <div id="loadingScreen" class="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <div id="loadingTitle" class="fw-bold mb-1">Menyimpan Data...</div>
+      <p id="loadingDesc" class="small text-muted mb-0">Mohon tunggu, sedang memproses ke Spreadsheet &amp; Drive.</p>
+    </div>
+  </div>
 
   <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 
@@ -186,23 +270,23 @@
           <span class="menu-label-left">🏠 <span>Beranda</span></span>
         </button>
 
+        <!-- GRUP INVENTARIS APD / K3 -->
         <button type="button" class="menu-group-toggle open" onclick="toggleSubmenu('sub-apd', this)">
           <span class="menu-label-left">🧰 <span>Inventaris APD / K3</span></span>
           <span class="menu-arrow">▶</span>
         </button>
         <div class="submenu-list open" id="sub-apd">
-          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-input', 'Input APD / Alat K3', this); muatMasterBarangDropdown();">+ Input APD</button>
-          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-daftar', 'Daftar APD / Alat K3', this); muatDaftarAPD();">Daftar APD</button>
+          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-input', 'Input Alat Kerja K3', this)">+ Input Alat</button>
+          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-dashboard', 'Dashboard Monitoring K3', this); renderDashboardMonitoring();">Dashboard</button>
+          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-riwayat', 'Riwayat Pemeriksaan K3', this); muatRiwayatPemeriksaan();">Riwayat Pemeriksaan</button>
+          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-daftar', 'Daftar Seluruh Alat K3', this); renderDaftarAlatTersaring();">
+            <span>Daftar Seluruh Alat</span>
+            <span id="badgeTotalAlat" class="badge rounded-pill bg-warning text-dark">0</span>
+          </button>
+          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-analisa', 'Analisa Data K3', this); renderAnalisaData();">Analisa Data</button>
         </div>
 
-        <button type="button" class="menu-group-toggle open" onclick="toggleSubmenu('sub-master', this)">
-          <span class="menu-label-left">📦 <span>Master Barang</span></span>
-          <span class="menu-arrow">▶</span>
-        </button>
-        <div class="submenu-list open" id="sub-master">
-          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-master', 'Master Barang', this); muatMasterBarang();">Kelola Master Barang</button>
-        </div>
-
+        <!-- GRUP BERITA ACARA -->
         <button type="button" class="menu-group-toggle open" onclick="toggleSubmenu('sub-ba', this)">
           <span class="menu-label-left">📄 <span>Berita Acara</span></span>
           <span class="menu-arrow">▶</span>
@@ -231,7 +315,7 @@
       </header>
 
       <main class="content-container">
-        <!-- BERANDA -->
+        <!-- 1. BERANDA -->
         <section id="page-beranda" class="page-view active">
           <div class="panel-card">
             <h2 class="h5 fw-bold mb-3">Profil Akun Aktif</h2>
@@ -245,124 +329,263 @@
           </div>
         </section>
 
-        <!-- INPUT APD (sheet: apd) -->
+        <!-- 2. INPUT APD (LENGKAP) -->
         <section id="page-apd-input" class="page-view">
           <div class="panel-card">
-            <h2 class="h5 fw-bold mb-3">Input APD / Alat Kerja K3</h2>
-            <form id="formInputAPD" onsubmit="simpanAPD(event)">
-              <div class="row g-3">
-                <div class="col-md-4"><label class="form-label">Pusat</label><input type="text" id="apdPusat" class="form-control" value="PLN Pusat"></div>
-                <div class="col-md-4"><label class="form-label">Unit Induk</label><input type="text" id="apdUnitInduk" class="form-control" value="UIT JBM"></div>
-                <div class="col-md-4"><label class="form-label">Unit Pelaksana</label><input type="text" id="apdUnitPelaksana" class="form-control" value="UPT Madiun"></div>
-                <div class="col-md-4"><label class="form-label">Unit Layanan</label><input type="text" id="apdUnitLayanan" class="form-control"></div>
-                <div class="col-md-4"><label class="form-label">Gardu Induk</label><input type="text" id="apdGarduInduk" class="form-control" value="-"></div>
-                <div class="col-md-4">
-                  <label class="form-label">Nama Barang *</label>
-                  <select id="apdNamaBarang" class="form-select" required>
-                    <option value="">-- Memuat Master Barang --</option>
-                  </select>
+            <div class="quick-fill-box">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <div>
+                  <div class="fw-bold small text-dark">Isi Form Otomatis (Paste Teks / Spesifikasi)</div>
+                  <div class="text-muted" style="font-size: 0.74rem;">Paste format <code>Merk: Fluke | Tipe: 17B+ | SN: 12345</code> atau JSON.</div>
                 </div>
-
-                <div class="col-md-3"><label class="form-label">Merk</label><input type="text" id="apdMerk" class="form-control"></div>
-                <div class="col-md-3"><label class="form-label">Tipe</label><input type="text" id="apdTipe" class="form-control"></div>
-                <div class="col-md-3"><label class="form-label">Serial Number</label><input type="text" id="apdSerial" class="form-control"></div>
-                <div class="col-md-3"><label class="form-label">Made In</label><input type="text" id="apdMadeIn" class="form-control"></div>
-
-                <div class="col-md-3"><label class="form-label">Tahun Perolehan</label><input type="number" id="apdThnPerolehan" class="form-control" placeholder="2026"></div>
-                <div class="col-md-3"><label class="form-label">Tahun Produksi</label><input type="number" id="apdThnProduksi" class="form-control" placeholder="2026"></div>
-                <div class="col-md-3"><label class="form-label">Exp (MM/YYYY atau Tanggal)</label><input type="text" id="apdExp" class="form-control" placeholder="01/2035"></div>
-                <div class="col-md-3">
-                  <label class="form-label">Kondisi</label>
-                  <select id="apdKondisi" class="form-select">
-                    <option value="Baik">Baik</option>
-                    <option value="Kurang Baik / Perlu Perbaikan">Kurang Baik / Perlu Perbaikan</option>
-                    <option value="Expired">Expired</option>
-                    <option value="Rusak">Rusak</option>
-                  </select>
+                <div class="d-flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-sm btn-outline-accent py-1 px-2" onclick="isiContohFormOtomatis(0)">Contoh 1</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="isiContohFormOtomatis(1)">Contoh 2</button>
+                  <button type="button" class="btn btn-sm btn-accent py-1 px-2" onclick="terapkanAutoFillDariKotak(true)">Terapkan</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="bersihkanKotakAutoFill()">Bersihkan</button>
                 </div>
-
-                <div class="col-md-6"><label class="form-label">Foto URL (Google Drive)</label><input type="url" id="apdFotoUrl" class="form-control" placeholder="https://drive.google.com/..."></div>
-                <div class="col-md-6"><label class="form-label">Keterangan</label><input type="text" id="apdKet" class="form-control"></div>
               </div>
-              <div class="d-flex justify-content-between align-items-center mt-4">
-                <div id="notifAPD" class="small fw-semibold"></div>
-                <button type="submit" id="btnSimpanAPD" class="btn btn-accent px-4">Simpan APD</button>
+              <textarea id="kotakAutoFillForm" class="form-control quick-fill-textarea" placeholder="Contoh: Nama Barang: Full Body Harness | Merk: Petzl | Tipe: Newton | Serial Number: SN-9981 | Exp: 31/12/2028 | Kondisi: Baik" onpaste="setTimeout(()=>terapkanAutoFillDariKotak(false),0)"></textarea>
+              <div id="notifAutoFillForm" class="small mt-1 fw-medium"></div>
+            </div>
+
+            <form id="formAlatK3" onsubmit="simpanAPD(event)">
+              <!-- BAGIAN 1 -->
+              <div class="section-block">
+                <div class="section-header">
+                  <span class="section-num">1</span>
+                  <div>
+                    <h2 class="section-title">Unit &amp; Nama Barang Standar</h2>
+                    <p class="section-desc">Hierarki Pusat, Unit Induk, Unit Pelaksana, Unit Layanan &amp; Gardu Induk</p>
+                  </div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-4 col-lg-2"><label class="form-label">Pusat</label><input type="text" id="pusat" class="form-control" value="PLN Pusat"></div>
+                  <div class="col-md-4 col-lg-2"><label class="form-label">Unit Induk</label><input type="text" id="unitInduk" class="form-control" value="UIT JBM"></div>
+                  <div class="col-md-4 col-lg-3"><label class="form-label">Unit Pelaksana</label><input type="text" id="unitPelaksana" class="form-control" value="UPT Madiun"></div>
+                  <div class="col-md-6 col-lg-3"><label class="form-label">Unit Layanan</label><input type="text" id="unitLayanan" class="form-control"></div>
+                  <div class="col-md-6 col-lg-2"><label class="form-label">Gardu Induk</label><input type="text" id="garduInduk" class="form-control" value="-"></div>
+                </div>
+
+                <label class="form-label">Nama Barang (Standar) *</label>
+                <div class="input-group">
+                  <select id="namaBarang" class="form-select" required onchange="cekDuplikasiLangsung()">
+                    <option value="">-- Memuat daftar barang... --</option>
+                  </select>
+                  <button type="button" class="btn btn-outline-accent" onclick="bukaPanelMaster('tambah')">+ Tambah</button>
+                  <button type="button" class="btn btn-outline-secondary" onclick="bukaPanelMaster('edit')">Edit</button>
+                </div>
+
+                <div id="panelMasterBarang" class="master-panel" style="display: none;">
+                  <h6 id="judulPanelMaster" class="mb-3 fw-bold">Kelola Nama Barang Standar</h6>
+                  <div id="formTambahMaster">
+                    <div class="row g-2 mb-3">
+                      <div class="col-md-7"><input type="text" id="inputNamaBarangBaru" class="form-control form-control-sm" placeholder="Nama Barang Baru"></div>
+                      <div class="col-md-5"><input type="text" id="inputKategoriBaru" class="form-control form-control-sm" placeholder="Kategori (opsional)"></div>
+                    </div>
+                    <button type="button" id="btnSimpanMasterBaru" class="btn btn-sm btn-accent" onclick="simpanMasterBaru()">Simpan ke Standar</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="tutupPanelMaster()">Tutup</button>
+                  </div>
+                  <div id="formEditMaster" style="display: none;">
+                    <select id="pilihItemEdit" class="form-select form-select-sm mb-2" onchange="isiFormEditDariPilihan()"></select>
+                    <div class="row g-2 mb-3">
+                      <div class="col-md-7"><input type="text" id="inputNamaBarangEdit" class="form-control form-control-sm"></div>
+                      <div class="col-md-5"><input type="text" id="inputKategoriEdit" class="form-control form-control-sm"></div>
+                    </div>
+                    <button type="button" id="btnSimpanMasterEdit" class="btn btn-sm btn-accent" onclick="simpanMasterEdit()">Update Standar</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="tutupPanelMaster()">Tutup</button>
+                  </div>
+                  <div id="notifMaster" class="small mt-2 fw-medium"></div>
+                </div>
+              </div>
+
+              <!-- BAGIAN 2 -->
+              <div class="section-block">
+                <div class="section-header">
+                  <span class="section-num">2</span>
+                  <div>
+                    <h2 class="section-title">Identitas &amp; Spesifikasi Teknis</h2>
+                    <p class="section-desc">Detail pabrikan, nomor seri, serta ukuran/kapasitas alat</p>
+                  </div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-4"><label class="form-label">Merk</label><input type="text" id="merk" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label">Tipe</label><input type="text" id="tipe" class="form-control"></div>
+                  <div class="col-md-4">
+                    <label class="form-label">Serial Number</label>
+                    <input type="text" id="serialNumber" class="form-control" oninput="cekDuplikasiLangsung()">
+                    <div id="notifDuplikasiLangsung" class="alert alert-danger py-1 px-2 mt-1 mb-0 small" style="display: none;"></div>
+                  </div>
+                  <div class="col-md-4"><label class="form-label">Made In</label><input type="text" id="madeIn" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label">Akurasi</label><input type="text" id="akurasi" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label">Range Pengukuran</label><input type="text" id="rangePengukuran" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label">Berat</label><input type="text" id="berat" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label">Dimension</label><input type="text" id="dimension" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label">Power</label><input type="text" id="power" class="form-control"></div>
+                </div>
+              </div>
+
+              <!-- BAGIAN 3 -->
+              <div class="section-block">
+                <div class="section-header">
+                  <span class="section-num">3</span>
+                  <div>
+                    <h2 class="section-title">Masa Pakai, Dokumen &amp; Kalibrasi</h2>
+                    <p class="section-desc">Tahun perolehan, produksi, expired, manual, dan kalibrasi</p>
+                  </div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-4"><label class="form-label">Tahun Perolehan</label><input type="text" id="tahunPerolehan" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label">Tahun Produksi</label><input type="text" id="tahunProduksi" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label">Exp</label><input type="text" id="exp" class="form-control" placeholder="MM/YYYY atau DD/MM/YYYY" oninput="cekExpiredOtomatisKondisi()"></div>
+                  <div class="col-md-6"><label class="form-label">User Manual</label><input type="text" id="userManual" class="form-control"></div>
+                  <div class="col-md-6"><label class="form-label">Kalibrasi</label><input type="text" id="kalibrasi" class="form-control"></div>
+                </div>
+              </div>
+
+              <!-- BAGIAN 4 -->
+              <div class="section-block">
+                <div class="section-header">
+                  <span class="section-num">4</span>
+                  <div>
+                    <h2 class="section-title">Foto &amp; Kondisi Alat</h2>
+                    <p class="section-desc">Upload foto otomatis dikompres &amp; disimpan ke folder Google Drive Anda</p>
+                  </div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Kondisi</label>
+                    <select id="kondisi" class="form-select">
+                      <option value="Baik" selected>Baik</option>
+                      <option value="Expired">Expired</option>
+                      <option value="Kurang Baik / Perlu Perbaikan">Kurang Baik / Perlu Perbaikan</option>
+                      <option value="Rusak / Tidak Layak">Rusak / Tidak Layak</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6"><label class="form-label">Keterangan</label><input type="text" id="keterangan" class="form-control"></div>
+                  <div class="col-12">
+                    <label class="form-label">Foto Alat (Opsional)</label>
+                    <input type="file" id="fotoFile" accept="image/*" class="form-control" onchange="tampilkanPreviewFoto()">
+                    <div id="previewFotoBox" class="preview-box">
+                      <img id="previewFotoImg" src="" alt="Preview">
+                      <div>
+                        <div id="previewFotoNama" class="small fw-semibold"></div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Otomatis diunggah ke Google Drive saat disimpan</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top">
+                <div id="statusSubmit" class="small fw-semibold"></div>
+                <button type="submit" id="btnSubmitForm" class="btn btn-accent px-4">Simpan Data Alat</button>
               </div>
             </form>
           </div>
         </section>
 
-        <!-- DAFTAR APD (sheet: apd) -->
+        <!-- 3. DASHBOARD MONITORING -->
+        <section id="page-apd-dashboard" class="page-view">
+          <div class="panel-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 fw-bold mb-0">Dashboard Monitoring Inventaris K3</h2>
+              <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatSemuaDataAPD()">Refresh</button>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6 col-lg-3"><div class="kpi-card"><div class="kpi-label">Total Inventaris</div><div class="kpi-value" id="dashTotal">0</div></div></div>
+              <div class="col-6 col-lg-3"><div class="kpi-card"><div class="kpi-label">Kondisi Baik</div><div class="kpi-value text-success" id="dashBaik">0</div></div></div>
+              <div class="col-6 col-lg-3"><div class="kpi-card"><div class="kpi-label">Perlu Perhatian</div><div class="kpi-value text-warning" id="dashPerhatian">0</div></div></div>
+              <div class="col-6 col-lg-3"><div class="kpi-card"><div class="kpi-label">Sudah Expired</div><div class="kpi-value text-danger" id="dashExpired">0</div></div></div>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-6"><div class="p-3 border rounded-3"><h3 class="h6 fw-bold mb-3">Komposisi Kondisi</h3><div id="dashChartKondisi"></div></div></div>
+              <div class="col-lg-6"><div class="p-3 border rounded-3"><h3 class="h6 fw-bold mb-3">Status Masa Berlaku</h3><div id="dashChartExpired"></div></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. RIWAYAT PEMERIKSAAN -->
+        <section id="page-apd-riwayat" class="page-view">
+          <div class="panel-card">
+            <h2 class="h5 fw-bold mb-3">Input Pemeriksaan / Pemeliharaan</h2>
+            <form id="formRiwayat" onsubmit="simpanRiwayat(event)">
+              <div class="row g-3">
+                <div class="col-md-8"><label class="form-label">Pilih Alat *</label><select id="riwPilihAlat" class="form-select" required></select></div>
+                <div class="col-md-4"><label class="form-label">Tanggal *</label><input type="date" id="riwTanggal" class="form-control" required></div>
+                <div class="col-md-4"><label class="form-label">Jenis Kegiatan *</label><select id="riwJenis" class="form-select" required><option>Inspeksi Rutin</option><option>Pemeriksaan Kondisi</option><option>Pemeliharaan Preventif</option><option>Perbaikan</option><option>Kalibrasi</option></select></div>
+                <div class="col-md-4"><label class="form-label">Kondisi Hasil *</label><select id="riwKondisi" class="form-select" required><option>Baik</option><option>Baik dengan catatan</option><option>Perlu perbaikan</option><option>Rusak / Tidak layak</option></select></div>
+                <div class="col-md-4"><label class="form-label">Foto Bukti</label><input type="file" id="riwFoto" accept="image/*" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label">Temuan</label><textarea id="riwTemuan" class="form-control" rows="2"></textarea></div>
+                <div class="col-md-6"><label class="form-label">Tindakan</label><textarea id="riwTindakan" class="form-control" rows="2"></textarea></div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div id="riwNotif" class="small fw-semibold"></div>
+                <button type="submit" id="btnSimpanRiwayat" class="btn btn-accent px-4">Simpan Riwayat</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel-card">
+            <h3 class="h6 fw-bold mb-3">Daftar Riwayat Pemeriksaan</h3>
+            <div class="table-responsive">
+              <table class="table table-hover table-custom align-middle mb-0">
+                <thead><tr><th>Tanggal</th><th>Nama Alat</th><th>Serial Number</th><th>Kegiatan</th><th>Kondisi</th><th>Temuan / Tindakan</th><th>Petugas</th><th>Foto</th></tr></thead>
+                <tbody id="tabelRiwayat"><tr><td colspan="8" class="text-center text-muted py-4">Belum ada riwayat.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. DAFTAR SELURUH ALAT -->
         <section id="page-apd-daftar" class="page-view">
           <div class="panel-card">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-              <h2 class="h5 fw-bold mb-0">Daftar APD / Alat K3</h2>
-              <div class="d-flex gap-2">
-                <input type="search" id="cariAPD" class="form-control form-control-sm" placeholder="Cari barang / merk / SN..." oninput="filterTabelAPD()">
-                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="muatDaftarAPD()">Refresh</button>
+              <h2 class="h5 fw-bold mb-0">Daftar Seluruh Alat Kerja K3</h2>
+              <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatSemuaDataAPD()">Refresh Data</button>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-6"><input type="search" id="cariDaftarAlat" class="form-control" placeholder="Cari nama barang, merk, SN, GI..." oninput="renderDaftarAlatTersaring()"></div>
+              <div class="col-md-6">
+                <select id="sortExpiredAlat" class="form-select" onchange="renderDaftarAlatTersaring()">
+                  <option value="default">Urutkan: Default</option>
+                  <option value="exp_sudah">Filter: Sudah Expired</option>
+                  <option value="exp_segera">Filter: Segera Expired (≤ 1 Tahun)</option>
+                </select>
               </div>
             </div>
             <div class="table-responsive">
               <table class="table table-hover table-custom align-middle mb-0">
-                <thead>
-                  <tr><th>No</th><th>Unit Layanan / GI</th><th>Nama Barang</th><th>Merk / Tipe</th><th>Serial Number</th><th>Exp</th><th>Kondisi</th><th>Foto</th></tr>
-                </thead>
-                <tbody id="tabelDaftarAPD"><tr><td colspan="8" class="text-center text-muted py-4">Memuat data...</td></tr></tbody>
+                <thead><tr><th>No</th><th>Unit / GI</th><th>Nama Barang</th><th>Merk / Tipe</th><th>Serial Number</th><th>Exp</th><th>Kondisi</th><th>Detail</th></tr></thead>
+                <tbody id="tabelDaftarAlat"><tr><td colspan="8" class="text-center text-muted py-4">Memuat...</td></tr></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- MASTER BARANG (sheet: materbarang) -->
-        <section id="page-master" class="page-view">
+        <!-- 6. ANALISA DATA -->
+        <section id="page-apd-analisa" class="page-view">
           <div class="panel-card">
-            <h2 class="h5 fw-bold mb-3">Tambah Master Barang</h2>
-            <form id="formMaster" onsubmit="simpanMasterBarang(event)">
-              <div class="row g-3 align-items-end">
-                <div class="col-md-3"><label class="form-label">Kode (opsional)</label><input type="text" id="mstKode" class="form-control" placeholder="Otomatis BRG-XXX"></div>
-                <div class="col-md-5"><label class="form-label">Nama Barang *</label><input type="text" id="mstNama" class="form-control" required></div>
-                <div class="col-md-4"><label class="form-label">Kategori</label><input type="text" id="mstKategori" class="form-control" placeholder="APD / Alat Ukur / dll"></div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center mt-3">
-                <div id="notifMaster" class="small fw-semibold"></div>
-                <button type="submit" id="btnSimpanMaster" class="btn btn-accent px-4">Simpan Barang</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="panel-card">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h3 class="h6 fw-bold mb-0">Daftar Master Barang</h3>
-              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="muatMasterBarang()">Refresh</button>
-            </div>
+            <h2 class="h5 fw-bold mb-3">Rekap per Nama Barang</h2>
             <div class="table-responsive">
               <table class="table table-hover table-custom align-middle mb-0">
-                <thead><tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Diperbarui Pada</th></tr></thead>
-                <tbody id="tabelMasterBarang"><tr><td colspan="4" class="text-center text-muted py-4">Memuat...</td></tr></tbody>
+                <thead><tr><th>Nama Barang</th><th>Jumlah</th><th>Baik</th><th>Kurang / Rusak / Exp</th></tr></thead>
+                <tbody id="tabelAnalisaBarang"></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- INPUT BERITA ACARA (sheet: ba) -->
+        <!-- 7. INPUT BERITA ACARA -->
         <section id="page-ba-input" class="page-view">
           <div class="panel-card">
             <h2 class="h5 fw-bold mb-3">Input Berita Acara</h2>
             <form id="formInputBA" onsubmit="simpanBA(event)">
               <div class="row g-3">
-                <div class="col-md-5"><label class="form-label">No BA *</label><input type="text" id="baNo" class="form-control" placeholder="003/BA/ULTG-MDN/XII/2026" required></div>
+                <div class="col-md-5"><label class="form-label">No BA *</label><input type="text" id="baNo" class="form-control" required></div>
                 <div class="col-md-3"><label class="form-label">Tanggal *</label><input type="date" id="baTanggal" class="form-control" required></div>
-                <div class="col-md-4"><label class="form-label">Lokasi / GI *</label><input type="text" id="baLokasi" class="form-control" placeholder="GI New Nganjuk" required></div>
-                <div class="col-md-6">
-                  <label class="form-label">Jenis Pekerjaan *</label>
-                  <select id="baJenis" class="form-select" required>
-                    <option value="Serah Terima">Serah Terima</option>
-                    <option value="Pemeriksaan">Pemeriksaan</option>
-                    <option value="Pemeliharaan">Pemeliharaan</option>
-                    <option value="Gangguan / Kejadian">Gangguan / Kejadian</option>
-                  </select>
-                </div>
-                <div class="col-md-6"><label class="form-label">Keterangan</label><input type="text" id="baKet" class="form-control" placeholder="[ULTG: ULTG MADIUN]"></div>
+                <div class="col-md-4"><label class="form-label">Lokasi / GI *</label><input type="text" id="baLokasi" class="form-control" required></div>
+                <div class="col-md-6"><label class="form-label">Jenis Pekerjaan *</label><select id="baJenis" class="form-select"><option>Serah Terima</option><option>Pemeriksaan</option><option>Pemeliharaan</option><option>Gangguan / Kejadian</option></select></div>
+                <div class="col-md-6"><label class="form-label">Keterangan</label><input type="text" id="baKet" class="form-control"></div>
                 <div class="col-12"><label class="form-label">Uraian *</label><textarea id="baUraian" class="form-control" rows="4" required></textarea></div>
               </div>
               <div class="d-flex justify-content-between align-items-center mt-4">
@@ -373,12 +596,12 @@
           </div>
         </section>
 
-        <!-- ARSIP BERITA ACARA (sheet: ba) -->
+        <!-- 8. ARSIP BERITA ACARA -->
         <section id="page-ba-daftar" class="page-view">
           <div class="panel-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h2 class="h5 fw-bold mb-0">Arsip Berita Acara</h2>
-              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="muatDaftarBA()">Refresh</button>
+              <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatDaftarBA()">Refresh</button>
             </div>
             <div class="table-responsive">
               <table class="table table-hover table-custom align-middle mb-0">
@@ -392,39 +615,53 @@
     </div>
   </div>
 
+  <!-- MODAL DETAIL ALAT -->
+  <div id="modalDetailAlat" class="detail-alat-overlay" onclick="if(event.target===this)tutupDetailAlat()">
+    <div class="detail-alat-modal">
+      <div class="detail-alat-header">
+        <h5 id="judulDetailAlat" class="mb-0 fw-bold">Detail Alat</h5>
+        <button type="button" class="btn btn-sm btn-outline-light" onclick="tutupDetailAlat()">✕ Tutup</button>
+      </div>
+      <div id="isiDetailAlat" class="detail-alat-body"></div>
+    </div>
+  </div>
+
   <script>
+    // GANTI DENGAN URL DEPLOYMENT APPS SCRIPT ANDA (/exec)
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwZTlSkqEx4xMVNIv96optV7ZerR7fmrWg3aHtEuTRaJl6LPAQZZLBt6MQ29vVMriJj3g/exec';
     const SESI_LOGIN_STORAGE_KEY = 'k3_madiun_user_session_v1';
+
     let userAktif = null;
-    let cacheAPD = [];
+    let daftarMasterBarang = [];
+    let daftarSeluruhAlat = [];
 
     function cekSesiLogin() {
       const raw = localStorage.getItem(SESI_LOGIN_STORAGE_KEY);
       if (!raw) { window.location.replace('index.html'); return; }
       try {
-        const user = JSON.parse(raw);
-        if (!user || !user.nip) { window.location.replace('index.html'); return; }
-        userAktif = user;
-
-        const unitText = user.unit || [user.upt, user.ultg].filter(Boolean).join(' • ') || '-';
-        document.getElementById('sidebarUserNama').textContent = user.nama || '-';
-        document.getElementById('sidebarUserNip').textContent = 'NIP: ' + (user.nip || '-');
+        userAktif = JSON.parse(raw);
+        if (!userAktif || !userAktif.nip) { window.location.replace('index.html'); return; }
+        const unitText = userAktif.unit || [userAktif.upt, userAktif.ultg].filter(Boolean).join(' • ') || '-';
+        document.getElementById('sidebarUserNama').textContent = userAktif.nama || '-';
+        document.getElementById('sidebarUserNip').textContent = 'NIP: ' + (userAktif.nip || '-');
         document.getElementById('topbarUnit').textContent = unitText;
 
-        document.getElementById('detailNama').textContent = user.nama || '-';
-        document.getElementById('detailNip').textContent = user.nip || '-';
-        document.getElementById('detailJabatan').textContent = user.jabatan || '-';
+        document.getElementById('detailNama').textContent = userAktif.nama || '-';
+        document.getElementById('detailNip').textContent = userAktif.nip || '-';
+        document.getElementById('detailJabatan').textContent = userAktif.jabatan || '-';
         document.getElementById('detailUnit').textContent = unitText;
-        document.getElementById('detailRole').textContent = user.role || '-';
+        document.getElementById('detailRole').textContent = userAktif.role || '-';
+        document.getElementById('unitLayanan').value = userAktif.unit || userAktif.ultg || '';
 
-        document.getElementById('apdUnitLayanan').value = user.unit || user.ultg || '';
+        muatMasterBarang();
+        muatSemuaDataAPD();
       } catch (e) {
         localStorage.removeItem(SESI_LOGIN_STORAGE_KEY);
         window.location.replace('index.html');
       }
     }
 
-    async function callGasApi(payload) {
+    async function callApi(payload) {
       const res = await fetch(WEB_APP_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -434,138 +671,231 @@
     }
 
     function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function kompresGambarKeBase64_(file, maxWidth = 1000, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = maxWidth / img.width;
+            canvas.width = img.width > maxWidth ? maxWidth : img.width;
+            canvas.height = img.width > maxWidth ? img.height * scale : img.height;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Format gambar tidak valid.'));
+          img.src = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // --- AUTO-FILL ---
+    const CONTOH_AUTO = [
+      'Nama Barang: Full Body Harness | Merk: Petzl | Tipe: Newton | Serial Number: SN-K3-001 | Made In: Prancis | Berat: 1.1 kg | Tahun Perolehan: 2025 | Tahun Produksi: 2024 | Exp: 31/12/2028 | Kondisi: Baik | Keterangan: Lemari APD',
+      'Nama Barang: Tester Tegangan | Merk: Fluke | Tipe: 17B+ | Serial Number: SN-K3-002 | Akurasi: ±0.5% | Range Pengukuran: 0 - 1000 V | Exp: 30/06/2027 | Kondisi: Baik'
+    ];
+    function isiContohFormOtomatis(i) {
+      document.getElementById('kotakAutoFillForm').value = CONTOH_AUTO[i] || CONTOH_AUTO[0];
+      terapkanAutoFillDariKotak(true);
+    }
+    function bersihkanKotakAutoFill() {
+      document.getElementById('kotakAutoFillForm').value = '';
+      document.getElementById('notifAutoFillForm').textContent = '';
+    }
+    function terapkanAutoFillDariKotak() {
+      const raw = document.getElementById('kotakAutoFillForm').value.trim();
+      if (!raw) return;
+      const map = {
+        'nama barang':'namaBarang','merk':'merk','tipe':'tipe','serial number':'serialNumber','sn':'serialNumber',
+        'made in':'madeIn','akurasi':'akurasi','range pengukuran':'rangePengukuran','berat':'berat','dimension':'dimension',
+        'power':'power','tahun perolehan':'tahunPerolehan','tahun produksi':'tahunProduksi','exp':'exp','kondisi':'kondisi','keterangan':'keterangan'
+      };
+      let terisi = 0;
+      raw.split(/\r?\n|\s*[|;]\s*/).forEach(line => {
+        const idx = line.indexOf(':');
+        if (idx === -1) return;
+        const k = line.slice(0, idx).trim().toLowerCase();
+        const v = line.slice(idx + 1).trim();
+        const id = map[k];
+        if (id && document.getElementById(id)) {
+          document.getElementById(id).value = v;
+          terisi++;
+        }
+      });
+      document.getElementById('notifAutoFillForm').textContent = terisi ? `${terisi} field terisi otomatis.` : 'Format belum dikenali.';
+      cekExpiredOtomatisKondisi();
+      cekDuplikasiLangsung();
     }
 
     // --- MASTER BARANG ---
-    async function muatMasterBarangDropdown() {
-      const sel = document.getElementById('apdNamaBarang');
+    async function muatMasterBarang(selected = '') {
       try {
-        const res = await callGasApi({ action: 'get_master_barang' });
-        if (res.data && res.data.length) {
-          sel.innerHTML = '<option value="">-- Pilih Nama Barang --</option>' +
-            res.data.map(r => `<option value="${esc(r.namaBarang)}">${esc(r.namaBarang)}</option>`).join('');
-        } else {
-          sel.innerHTML = '<option value="">Belum ada master barang</option>';
-        }
-      } catch (e) {
-        sel.innerHTML = '<option value="">Gagal memuat barang</option>';
-      }
+        const res = await callApi({ action: 'get_master_barang' });
+        daftarMasterBarang = res.data || [];
+        const sel = document.getElementById('namaBarang');
+        const selEdit = document.getElementById('pilihItemEdit');
+        sel.innerHTML = '<option value="">-- Pilih Nama Barang --</option>' +
+          daftarMasterBarang.map(r => `<option value="${esc(r.namaBarang)}" ${r.namaBarang === selected ? 'selected' : ''}>${esc(r.namaBarang)}</option>`).join('');
+        selEdit.innerHTML = daftarMasterBarang.map(r => `<option value="${r.rowNumber}" data-nama="${esc(r.namaBarang)}" data-kat="${esc(r.kategori)}">${esc(r.kode + ' - ' + r.namaBarang)}</option>`).join('');
+      } catch (e) {}
+    }
+    function bukaPanelMaster(mode) {
+      document.getElementById('panelMasterBarang').style.display = 'block';
+      document.getElementById('formTambahMaster').style.display = mode === 'tambah' ? 'block' : 'none';
+      document.getElementById('formEditMaster').style.display = mode === 'edit' ? 'block' : 'none';
+      document.getElementById('judulPanelMaster').textContent = mode === 'edit' ? 'Edit Nama Barang Standar' : 'Tambah Nama Barang Standar';
+      if (mode === 'edit') isiFormEditDariPilihan();
+    }
+    function tutupPanelMaster() { document.getElementById('panelMasterBarang').style.display = 'none'; }
+    function isiFormEditDariPilihan() {
+      const opt = document.getElementById('pilihItemEdit').selectedOptions[0];
+      if (!opt) return;
+      document.getElementById('inputNamaBarangEdit').value = opt.dataset.nama || '';
+      document.getElementById('inputKategoriEdit').value = opt.dataset.kat || '';
+    }
+    async function simpanMasterBaru() {
+      const nama = document.getElementById('inputNamaBarangBaru').value.trim();
+      const kat = document.getElementById('inputKategoriBaru').value.trim();
+      if (!nama) return;
+      const res = await callApi({ action: 'simpan_master_barang', namaBarang: nama, kategori: kat });
+      document.getElementById('notifMaster').textContent = res.message;
+      if (res.status === 'success') { muatMasterBarang(nama); document.getElementById('inputNamaBarangBaru').value = ''; }
+    }
+    async function simpanMasterEdit() {
+      const row = document.getElementById('pilihItemEdit').value;
+      const nama = document.getElementById('inputNamaBarangEdit').value.trim();
+      const kat = document.getElementById('inputKategoriEdit').value.trim();
+      const res = await callApi({ action: 'edit_master_barang', rowNumber: row, namaBarang: nama, kategori: kat });
+      document.getElementById('notifMaster').textContent = res.message;
+      if (res.status === 'success') muatMasterBarang(nama);
     }
 
-    async function muatMasterBarang() {
-      const tbody = document.getElementById('tabelMasterBarang');
-      tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Memuat...</td></tr>';
-      try {
-        const res = await callGasApi({ action: 'get_master_barang' });
-        if (!res.data || !res.data.length) {
-          tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Belum ada data.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = res.data.map(r => `
-          <tr>
-            <td class="fw-semibold">${esc(r.kode)}</td>
-            <td>${esc(r.namaBarang)}</td>
-            <td>${esc(r.kategori || '-')}</td>
-            <td>${esc(r.diperbaruiPada || '-')}</td>
-          </tr>
-        `).join('');
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger py-4">${esc(err.message)}</td></tr>`;
+    // --- APD ---
+    function tampilkanPreviewFoto() {
+      const file = document.getElementById('fotoFile').files[0];
+      const box = document.getElementById('previewFotoBox');
+      if (!file) { box.style.display = 'none'; return; }
+      const r = new FileReader();
+      r.onload = e => {
+        document.getElementById('previewFotoImg').src = e.target.result;
+        document.getElementById('previewFotoNama').textContent = file.name;
+        box.style.display = 'flex';
+      };
+      r.readAsDataURL(file);
+    }
+    function cekDuplikasiLangsung() {
+      const nama = document.getElementById('namaBarang').value.trim().toLowerCase();
+      const sn = document.getElementById('serialNumber').value.trim().toLowerCase();
+      const notif = document.getElementById('notifDuplikasiLangsung');
+      const btn = document.getElementById('btnSubmitForm');
+      if (!nama || !sn) { notif.style.display = 'none'; btn.disabled = false; return false; }
+      const dup = daftarSeluruhAlat.find(a => String(a.namaBarang).toLowerCase() === nama && String(a.serialNumber).toLowerCase() === sn);
+      if (dup) {
+        notif.textContent = `Duplikat! "${dup.namaBarang}" SN "${dup.serialNumber}" sudah ada (No. ${dup.no}).`;
+        notif.style.display = 'block'; btn.disabled = true; return true;
       }
+      notif.style.display = 'none'; btn.disabled = false; return false;
+    }
+    function parseExp(str) {
+      const s = String(str || '').trim();
+      if (!s) return null;
+      let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return new Date(m[1], m[2]-1, m[3]);
+      m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if (m) return new Date(m[3], m[2]-1, m[1]);
+      m = s.match(/^(\d{1,2})\/(\d{4})$/); if (m) return new Date(m[2], m[1], 0);
+      if (/^\d{4}$/.test(s)) return new Date(s, 11, 31);
+      return null;
+    }
+    function cekExpiredOtomatisKondisi() {
+      const dt = parseExp(document.getElementById('exp').value);
+      if (dt && dt < new Date()) document.getElementById('kondisi').value = 'Expired';
     }
 
-    async function simpanMasterBarang(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btnSimpanMaster');
-      const notif = document.getElementById('notifMaster');
-      btn.disabled = true; btn.textContent = 'Menyimpan...';
-      try {
-        const res = await callGasApi({
-          action: 'simpan_master_barang',
-          kode: document.getElementById('mstKode').value,
-          namaBarang: document.getElementById('mstNama').value,
-          kategori: document.getElementById('mstKategori').value
-        });
-        notif.className = res.status === 'success' ? 'small fw-semibold text-success' : 'small fw-semibold text-danger';
-        notif.textContent = res.message;
-        if (res.status === 'success') {
-          document.getElementById('formMaster').reset();
-          muatMasterBarang();
-        }
-      } catch (err) {
-        notif.className = 'small fw-semibold text-danger';
-        notif.textContent = 'Gagal: ' + err.message;
-      } finally {
-        btn.disabled = false; btn.textContent = 'Simpan Barang';
-      }
-    }
-
-    // --- APD / ALAT K3 ---
     async function simpanAPD(e) {
       e.preventDefault();
-      const btn = document.getElementById('btnSimpanAPD');
-      const notif = document.getElementById('notifAPD');
-      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      if (cekDuplikasiLangsung()) return;
+      const overlay = document.getElementById('loadingScreen');
+      overlay.classList.add('active');
       try {
-        const res = await callGasApi({
+        let fotoBase64 = '', fotoName = '';
+        const f = document.getElementById('fotoFile').files[0];
+        if (f) {
+          fotoBase64 = await kompresGambarKeBase64_(f);
+          fotoName = f.name.replace(/\.[^.]+$/, '.jpg');
+        }
+        const res = await callApi({
           action: 'simpan_apd',
-          pusat: document.getElementById('apdPusat').value,
-          unitInduk: document.getElementById('apdUnitInduk').value,
-          unitPelaksana: document.getElementById('apdUnitPelaksana').value,
-          unitLayanan: document.getElementById('apdUnitLayanan').value,
-          garduInduk: document.getElementById('apdGarduInduk').value,
-          namaBarang: document.getElementById('apdNamaBarang').value,
-          merk: document.getElementById('apdMerk').value,
-          tipe: document.getElementById('apdTipe').value,
-          serialNumber: document.getElementById('apdSerial').value,
-          madeIn: document.getElementById('apdMadeIn').value,
-          tahunPerolehan: document.getElementById('apdThnPerolehan').value,
-          tahunProduksi: document.getElementById('apdThnProduksi').value,
-          exp: document.getElementById('apdExp').value,
-          kondisi: document.getElementById('apdKondisi').value,
-          fotoUrl: document.getElementById('apdFotoUrl').value,
-          keterangan: document.getElementById('apdKet').value,
-          unitPemilik: document.getElementById('apdUnitLayanan').value
+          pusat: document.getElementById('pusat').value,
+          unitInduk: document.getElementById('unitInduk').value,
+          unitPelaksana: document.getElementById('unitPelaksana').value,
+          unitLayanan: document.getElementById('unitLayanan').value,
+          garduInduk: document.getElementById('garduInduk').value,
+          namaBarang: document.getElementById('namaBarang').value,
+          merk: document.getElementById('merk').value,
+          tipe: document.getElementById('tipe').value,
+          serialNumber: document.getElementById('serialNumber').value,
+          madeIn: document.getElementById('madeIn').value,
+          akurasi: document.getElementById('akurasi').value,
+          rangePengukuran: document.getElementById('rangePengukuran').value,
+          berat: document.getElementById('berat').value,
+          dimension: document.getElementById('dimension').value,
+          power: document.getElementById('power').value,
+          tahunPerolehan: document.getElementById('tahunPerolehan').value,
+          tahunProduksi: document.getElementById('tahunProduksi').value,
+          exp: document.getElementById('exp').value,
+          userManual: document.getElementById('userManual').value,
+          kalibrasi: document.getElementById('kalibrasi').value,
+          kondisi: document.getElementById('kondisi').value,
+          keterangan: document.getElementById('keterangan').value,
+          fotoBase64, fotoName
         });
-        notif.className = res.status === 'success' ? 'small fw-semibold text-success' : 'small fw-semibold text-danger';
-        notif.textContent = res.message;
-        if (res.status === 'success') document.getElementById('formInputAPD').reset();
-      } catch (err) {
-        notif.className = 'small fw-semibold text-danger';
-        notif.textContent = 'Gagal: ' + err.message;
-      } finally {
-        btn.disabled = false; btn.textContent = 'Simpan APD';
-      }
+        const st = document.getElementById('statusSubmit');
+        st.className = res.status === 'success' ? 'small fw-semibold text-success' : 'small fw-semibold text-danger';
+        st.textContent = res.message;
+        if (res.status === 'success') {
+          document.getElementById('formAlatK3').reset();
+          document.getElementById('previewFotoBox').style.display = 'none';
+          document.getElementById('unitLayanan').value = userAktif.unit || '';
+          muatSemuaDataAPD();
+        }
+      } finally { overlay.classList.remove('active'); }
     }
 
-    async function muatDaftarAPD() {
-      const tbody = document.getElementById('tabelDaftarAPD');
-      tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Memuat data APD...</td></tr>';
+    async function muatSemuaDataAPD() {
       try {
-        const res = await callGasApi({ action: 'get_apd' });
-        cacheAPD = res.data || [];
-        renderTabelAPD(cacheAPD);
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-4">${esc(err.message)}</td></tr>`;
-      }
+        const res = await callApi({ action: 'get_apd' });
+        daftarSeluruhAlat = res.data || [];
+        document.getElementById('badgeTotalAlat').textContent = daftarSeluruhAlat.length;
+        const selRiw = document.getElementById('riwPilihAlat');
+        if (selRiw) {
+          selRiw.innerHTML = '<option value="">-- Pilih alat --</option>' +
+            daftarSeluruhAlat.map((a, i) => `<option value="${i}">${esc([a.namaBarang, a.merk, a.serialNumber].filter(Boolean).join(' | '))}</option>`).join('');
+        }
+        renderDaftarAlatTersaring();
+        renderDashboardMonitoring();
+        renderAnalisaData();
+      } catch (e) {}
     }
 
-    function filterTabelAPD() {
-      const q = document.getElementById('cariAPD').value.toLowerCase();
-      renderTabelAPD(cacheAPD.filter(r =>
-        (r.namaBarang + ' ' + r.merk + ' ' + r.serialNumber + ' ' + r.garduInduk).toLowerCase().includes(q)
-      ));
-    }
-
-    function renderTabelAPD(list) {
-      const tbody = document.getElementById('tabelDaftarAPD');
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Data tidak ditemukan.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list.slice(0, 200).map(r => `
-        <tr>
+    function renderDaftarAlatTersaring() {
+      const q = (document.getElementById('cariDaftarAlat').value || '').toLowerCase();
+      const mode = document.getElementById('sortExpiredAlat').value;
+      const now = new Date();
+      const oneYr = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate());
+      let list = daftarSeluruhAlat.filter(r =>
+        (r.namaBarang + ' ' + r.merk + ' ' + r.serialNumber + ' ' + r.garduInduk + ' ' + r.unitLayanan).toLowerCase().includes(q)
+      );
+      if (mode === 'exp_sudah') list = list.filter(r => { const d = parseExp(r.exp); return d && d < now; });
+      if (mode === 'exp_segera') list = list.filter(r => { const d = parseExp(r.exp); return d && d >= now && d <= oneYr; });
+      const tbody = document.getElementById('tabelDaftarAlat');
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Tidak ada data.</td></tr>'; return; }
+      tbody.innerHTML = list.slice(0, 200).map(r => {
+        const idx = daftarSeluruhAlat.indexOf(r);
+        return `<tr>
           <td>${esc(r.no)}</td>
           <td>${esc([r.unitLayanan, r.garduInduk].filter(x => x && x !== '-').join(' / ') || '-')}</td>
           <td class="fw-semibold">${esc(r.namaBarang)}</td>
@@ -573,70 +903,117 @@
           <td>${esc(r.serialNumber || '-')}</td>
           <td>${esc(r.exp || '-')}</td>
           <td><span class="badge ${String(r.kondisi).toLowerCase().includes('exp') ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'}">${esc(r.kondisi || '-')}</span></td>
-          <td>${r.fotoUrl ? `<a href="${esc(r.fotoUrl)}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary py-0 px-2">Lihat</a>` : '-'}</td>
-        </tr>
-      `).join('');
+          <td><button type="button" class="btn btn-sm btn-outline-accent py-0 px-2" onclick="bukaDetailAlat(${idx})">Detail</button></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function bukaDetailAlat(idx) {
+      const r = daftarSeluruhAlat[idx]; if (!r) return;
+      document.getElementById('judulDetailAlat').textContent = r.namaBarang || 'Detail Alat';
+      const m = String(r.fotoUrl || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
+      const imgUrl = m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : r.fotoUrl;
+      const fields = [['No',r.no],['Unit',r.unitLayanan],['Gardu Induk',r.garduInduk],['Merk',r.merk],['Tipe',r.tipe],['Serial Number',r.serialNumber],['Made In',r.madeIn],['Exp',r.exp],['Kondisi',r.kondisi],['Keterangan',r.keterangan]];
+      document.getElementById('isiDetailAlat').innerHTML =
+        (imgUrl ? `<div class="detail-alat-foto-wrap"><img class="detail-alat-foto" src="${esc(imgUrl)}" alt="Foto"></div>` : '') +
+        `<div class="detail-alat-grid">${fields.map(([k,v]) => `<div class="detail-alat-item"><div class="detail-alat-label">${esc(k)}</div><div class="detail-alat-value">${esc(v || '-')}</div></div>`).join('')}</div>`;
+      document.getElementById('modalDetailAlat').classList.add('aktif');
+    }
+    function tutupDetailAlat() { document.getElementById('modalDetailAlat').classList.remove('aktif'); }
+
+    function renderDashboardMonitoring() {
+      const total = daftarSeluruhAlat.length;
+      let baik=0, perh=0, exp=0, segera=0, aman=0, kosong=0;
+      const now = new Date(), oneYr = new Date(now.getFullYear()+1, now.getMonth(), now.getDate());
+      daftarSeluruhAlat.forEach(a => {
+        const k = String(a.kondisi || '').toLowerCase();
+        if (k.includes('baik') && !k.includes('kurang')) baik++;
+        else if (k.includes('kurang') || k.includes('rusak')) perh++;
+        const d = parseExp(a.exp);
+        if (!d) kosong++;
+        else if (d < now) exp++;
+        else if (d <= oneYr) segera++;
+        else aman++;
+      });
+      document.getElementById('dashTotal').textContent = total;
+      document.getElementById('dashBaik').textContent = baik;
+      document.getElementById('dashPerhatian').textContent = perh;
+      document.getElementById('dashExpired').textContent = exp;
+      const bar = (l, n, c) => `<div class="dash-bar-row"><div>${l}</div><div class="dash-bar-track"><div class="dash-bar-fill" style="width:${total?Math.round(n/total*100):0}%;background:${c}"></div></div><div class="fw-semibold">${n}</div></div>`;
+      document.getElementById('dashChartKondisi').innerHTML = bar('Baik',baik,'#16a34a') + bar('Perlu Perhatian',perh,'#d97706') + bar('Expired',exp,'#dc2626');
+      document.getElementById('dashChartExpired').innerHTML = bar('Expired',exp,'#dc2626') + bar('≤ 1 Tahun',segera,'#d97706') + bar('Masih Berlaku',aman,'#16a34a') + bar('Tanpa Tanggal',kosong,'#94a3b8');
+    }
+
+    function renderAnalisaData() {
+      const map = {};
+      daftarSeluruhAlat.forEach(a => {
+        const k = a.namaBarang || 'Tanpa Nama';
+        if (!map[k]) map[k] = { total:0, baik:0, bermasalah:0 };
+        map[k].total++;
+        const cond = String(a.kondisi || '').toLowerCase();
+        if (cond.includes('baik') && !cond.includes('kurang')) map[k].baik++; else map[k].bermasalah++;
+      });
+      document.getElementById('tabelAnalisaBarang').innerHTML = Object.entries(map).sort((a,b)=>b[1].total-a[1].total)
+        .map(([n,v]) => `<tr><td class="fw-semibold">${esc(n)}</td><td>${v.total}</td><td class="text-success fw-semibold">${v.baik}</td><td class="text-danger fw-semibold">${v.bermasalah}</td></tr>`).join('');
+    }
+
+    // --- RIWAYAT ---
+    async function simpanRiwayat(e) {
+      e.preventDefault();
+      const idx = document.getElementById('riwPilihAlat').value;
+      const a = daftarSeluruhAlat[idx]; if (!a) return;
+      document.getElementById('loadingScreen').classList.add('active');
+      try {
+        let fotoBase64='', fotoName='';
+        const f = document.getElementById('riwFoto').files[0];
+        if (f) { fotoBase64 = await kompresGambarKeBase64_(f); fotoName = f.name; }
+        const res = await callApi({
+          action: 'simpan_riwayat',
+          tanggal: document.getElementById('riwTanggal').value,
+          namaBarang: a.namaBarang, serialNumber: a.serialNumber, unitPemilik: a.unitPemilik,
+          jenis: document.getElementById('riwJenis').value, kondisi: document.getElementById('riwKondisi').value,
+          temuan: document.getElementById('riwTemuan').value, tindakan: document.getElementById('riwTindakan').value,
+          petugas: userAktif.nama, fotoBase64, fotoName
+        });
+        document.getElementById('riwNotif').textContent = res.message;
+        if (res.status === 'success') { document.getElementById('formRiwayat').reset(); muatRiwayatPemeriksaan(); }
+      } finally { document.getElementById('loadingScreen').classList.remove('active'); }
+    }
+    async function muatRiwayatPemeriksaan() {
+      const res = await callApi({ action: 'get_riwayat' });
+      const data = res.data || [];
+      document.getElementById('tabelRiwayat').innerHTML = data.length ? data.map(r => `<tr>
+        <td>${esc(r.tanggal)}</td><td class="fw-semibold">${esc(r.namaBarang)}</td><td>${esc(r.serialNumber)}</td>
+        <td>${esc(r.jenis)}</td><td>${esc(r.kondisi)}</td><td>${esc(r.temuan)} ${esc(r.tindakan)}</td><td>${esc(r.petugas)}</td>
+        <td>${r.fotoUrl ? `<a href="${esc(r.fotoUrl)}" target="_blank">Lihat</a>` : '-'}</td>
+      </tr>`).join('') : '<tr><td colspan="8" class="text-center text-muted py-4">Belum ada riwayat.</td></tr>';
     }
 
     // --- BERITA ACARA ---
     async function simpanBA(e) {
       e.preventDefault();
-      const btn = document.getElementById('btnSimpanBA');
-      const notif = document.getElementById('notifBA');
-      btn.disabled = true; btn.textContent = 'Menyimpan...';
-      try {
-        const res = await callGasApi({
-          action: 'simpan_ba',
-          noBa: document.getElementById('baNo').value,
-          tanggal: document.getElementById('baTanggal').value,
-          lokasiGi: document.getElementById('baLokasi').value,
-          jenisPekerjaan: document.getElementById('baJenis').value,
-          uraian: document.getElementById('baUraian').value,
-          keterangan: document.getElementById('baKet').value
-        });
-        notif.className = res.status === 'success' ? 'small fw-semibold text-success' : 'small fw-semibold text-danger';
-        notif.textContent = res.message;
-        if (res.status === 'success') document.getElementById('formInputBA').reset();
-      } catch (err) {
-        notif.className = 'small fw-semibold text-danger';
-        notif.textContent = 'Gagal: ' + err.message;
-      } finally {
-        btn.disabled = false; btn.textContent = 'Simpan Berita Acara';
-      }
+      const btn = document.getElementById('btnSimpanBA'); btn.disabled = true;
+      const res = await callApi({
+        action: 'simpan_ba',
+        noBa: document.getElementById('baNo').value, tanggal: document.getElementById('baTanggal').value,
+        lokasiGi: document.getElementById('baLokasi').value, jenisPekerjaan: document.getElementById('baJenis').value,
+        uraian: document.getElementById('baUraian').value, keterangan: document.getElementById('baKet').value
+      });
+      btn.disabled = false;
+      document.getElementById('notifBA').textContent = res.message;
+      if (res.status === 'success') document.getElementById('formInputBA').reset();
     }
-
     async function muatDaftarBA() {
-      const tbody = document.getElementById('tabelDaftarBA');
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Memuat arsip...</td></tr>';
-      try {
-        const res = await callGasApi({ action: 'get_ba' });
-        if (!res.data || !res.data.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada arsip Berita Acara.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = res.data.map(r => `
-          <tr>
-            <td class="fw-semibold">${esc(r.noBa)}</td>
-            <td>${esc(r.tanggal || '-')}</td>
-            <td>${esc(r.lokasiGi || '-')}</td>
-            <td>${esc(r.jenisPekerjaan || '-')}</td>
-            <td style="max-width:300px; white-space:pre-line;">${esc(r.uraian || '-')}</td>
-            <td>${esc(r.keterangan || '-')}</td>
-          </tr>
-        `).join('');
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">${esc(err.message)}</td></tr>`;
-      }
+      const res = await callApi({ action: 'get_ba' });
+      const data = res.data || [];
+      document.getElementById('tabelDaftarBA').innerHTML = data.length ? data.map(r => `<tr>
+        <td class="fw-semibold">${esc(r.noBa)}</td><td>${esc(r.tanggal)}</td><td>${esc(r.lokasiGi)}</td>
+        <td>${esc(r.jenisPekerjaan)}</td><td style="white-space:pre-line;">${esc(r.uraian)}</td><td>${esc(r.keterangan)}</td>
+      </tr>`).join('') : '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada arsip.</td></tr>';
     }
 
-    function toggleSubmenu(id, btn) {
-      document.getElementById(id).classList.toggle('open');
-      btn.classList.toggle('open');
-    }
-    function toggleSidebar(buka) {
-      document.getElementById('sidebar').classList.toggle('open', buka);
-      document.getElementById('sidebarBackdrop').classList.toggle('open', buka);
-    }
+    function toggleSubmenu(id, btn) { document.getElementById(id).classList.toggle('open'); btn.classList.toggle('open'); }
+    function toggleSidebar(buka) { document.getElementById('sidebar').classList.toggle('open', buka); document.getElementById('sidebarBackdrop').classList.toggle('open', buka); }
     function bukaHalaman(pageId, judul, tombol) {
       document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
       document.getElementById(pageId).classList.add('active');
@@ -645,10 +1022,7 @@
       if (tombol) tombol.classList.add('active');
       toggleSidebar(false);
     }
-    function logoutUser() {
-      localStorage.removeItem(SESI_LOGIN_STORAGE_KEY);
-      window.location.replace('index.html');
-    }
+    function logoutUser() { localStorage.removeItem(SESI_LOGIN_STORAGE_KEY); window.location.replace('index.html'); }
 
     document.addEventListener('DOMContentLoaded', cekSesiLogin);
   </script>
