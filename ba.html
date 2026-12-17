@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Berita Acara - UPT Madiun</title>
   <style>
+    header {
+  display: none !important;
+}
     :root {
       --pln-blue: #003b73;
       --pln-dark: #00284f;
@@ -473,19 +476,6 @@
   </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <h1>PT PLN (PERSERO)</h1>
-    <p id="headerSubtitle">UPT Madiun</p>
-    <div class="nav-bar">
-      <button type="button" id="tabBuatBtn" class="nav-btn active" onclick="switchTab('buat')">Buat BA</button>
-      <button type="button" id="tabRiwayatBtn" class="nav-btn" onclick="switchTab('riwayat')">
-        Riwayat BA <span id="riwayatBadge" class="nav-badge" style="display:none;">0</span>
-      </button>
-    </div>
-  </div>
-</header>
 
 <div class="container">
   <div id="panelBuat" class="tab-panel active">
@@ -961,9 +951,11 @@
   }
 
   function updateHeaderUltg() {
-    const val = getSelectedUnit() || 'UPT Madiun';
-    document.getElementById('headerSubtitle').textContent = val.toUpperCase().includes('UPT MADIUN') ? val : 'UPT MADIUN | ' + val;
-  }
+  const el = document.getElementById('headerSubtitle');
+  if (!el) return;
+  const val = getSelectedUnit() || 'UPT Madiun';
+  el.textContent = val.toUpperCase().includes('UPT MADIUN') ? val : 'UPT MADIUN | ' + val;
+}
 
   function onUnitSelectChange() { syncUnitHiddenFromControls(); updateHeaderUltg(); }
 
