@@ -16,7 +16,7 @@
       --danger: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    html, body { height: 100%; background: var(--bg); color: var(--text); }
 
     /* ===== LOGIN ===== */
     #login-screen {
@@ -38,11 +38,11 @@
     .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.4; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #334155; }
-    .field input, .field select, .field textarea {
+    .field input {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 8px; font-size: 14px; outline: none; background: #fff;
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
+    .field input:focus {
       border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
     }
     .btn {
@@ -51,23 +51,27 @@
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
     .err-box {
       display: none; margin-top: 12px; padding: 10px; border-radius: 8px;
       background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 12px;
     }
 
-    /* ===== APP HEADER ===== */
-    #app { display: none; }
-    header {
-      background: var(--primary); color: #fff; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    /* ===== PORTAL HEADER ===== */
+    #app {
+      display: none;
+      height: 100vh;
+      flex-direction: column;
+      overflow: hidden;
     }
-    header h2 { font-size: 15px; font-weight: 700; }
+    header {
+      background: var(--primary); color: #fff; padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      z-index: 50;
+    }
+    header h2 { font-size: 15px; font-weight: 700; line-height: 1.2; }
     header small { color: #cbd5e1; font-size: 11px; }
     .nav-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .tab-btn {
@@ -77,30 +81,44 @@
     .tab-btn.active { background: #fff; color: var(--primary); border-color: #fff; }
     .user-chip {
       font-size: 12px; background: rgba(255,255,255,0.12);
-      padding: 6px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px;
+      padding: 5px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px;
     }
 
-    /* ===== CONTENT ===== */
-    main { max-width: 1180px; margin: 20px auto; padding: 0 16px 40px; }
-    .card {
-      background: var(--card); border-radius: 12px; padding: 20px;
-      box-shadow: 0 1px 4px rgba(15,23,42,0.08); margin-bottom: 18px;
+    /* ===== WORKSPACE FULLSCREEN IFRAME ===== */
+    .workspace {
+      flex: 1;
+      position: relative;
+      background: var(--bg);
+      overflow: hidden;
     }
-    .card h3 { font-size: 16px; color: var(--primary); margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
-    th { background: #f8fafc; font-weight: 700; color: #334155; white-space: nowrap; }
-    .pill { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; }
-    .pill-ok { background: #dcfce7; color: #166534; }
-    .pill-exp { background: #fee2e2; color: #991b1b; }
-    .pill-warn { background: #fef3c7; color: #92400e; }
-    .section { display: none; }
-    .section.active { display: block; }
+    .module-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+      background: #fff;
+    }
+    .module-frame.active {
+      display: block;
+    }
+    .loader-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(241, 245, 249, 0.88);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 10;
+    }
+    .loader-overlay.show { display: flex; }
+
     .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 999;
+      position: fixed; bottom: 20px; right: 20px; z-index: 9999;
       background: var(--primary); color: #fff; padding: 12px 16px;
       border-radius: 10px; font-size: 13px; display: none;
       box-shadow: 0 8px 24px rgba(0,0,0,0.2);
@@ -109,12 +127,12 @@
 </head>
 <body>
 
-  <!-- LAYAR LOGIN -->
+  <!-- LAYAR LOGIN SATU PINTU -->
   <div id="login-screen">
     <div class="login-card">
       <div class="badge">PT PLN (PERSERO) • ULTG MADIUN</div>
       <h1>Portal Terpadu K3 &amp; Berita Acara</h1>
-      <p>Satu kali login untuk mengakses <strong>Inventaris Alat K3</strong> dan <strong>Berita Acara</strong> dari satu database Excel.</p>
+      <p>Satu kali login untuk mengakses seluruh fitur <strong>Inventaris Alat K3</strong> dan <strong>Berita Acara</strong> dari satu database Google Sheets.</p>
       <form onsubmit="prosesLogin(event)">
         <div class="field">
           <label>NIP</label>
@@ -130,7 +148,7 @@
     </div>
   </div>
 
-  <!-- APLIKASI UTAMA -->
+  <!-- PORTAL UTAMA -->
   <div id="app">
     <header>
       <div>
@@ -138,10 +156,12 @@
         <small>Portal Terpadu Inventaris Alat K3 &amp; Berita Acara</small>
       </div>
       <div class="nav-bar">
-        <button class="tab-btn active" onclick="bukaTab('apd-list', this)">Daftar Alat (<span id="cnt-apd">0</span>)</button>
-        <button class="tab-btn" onclick="bukaTab('apd-input', this)">+ Input Alat</button>
-        <button class="tab-btn" onclick="bukaTab('ba-input', this)">+ Buat BA</button>
-        <button class="tab-btn" onclick="bukaTab('ba-list', this)">Riwayat BA (<span id="cnt-ba">0</span>)</button>
+        <button class="tab-btn active" id="btn-inventaris" onclick="bukaModul('inventaris')">
+          Inventaris Alat K3
+        </button>
+        <button class="tab-btn" id="btn-ba" onclick="bukaModul('ba')">
+          Berita Acara (BA)
+        </button>
         <div class="user-chip">
           <span id="lbl-user">-</span>
           <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="logout()">Keluar</button>
@@ -149,116 +169,39 @@
       </div>
     </header>
 
-    <main>
-      <!-- TAB: DAFTAR ALAT -->
-      <section id="sec-apd-list" class="section active">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-            <h3 style="margin:0;">Daftar Seluruh Alat K3</h3>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input id="search-apd" type="text" placeholder="Cari barang, merk, SN, GI..." oninput="renderAPD()" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;" />
-              <button class="btn btn-outline" onclick="loadData()">Refresh Data</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>No</th><th>Unit / GI</th><th>Nama Barang</th><th>Merk / Tipe</th>
-                  <th>Serial Number</th><th>Exp</th><th>Kondisi</th><th>Foto</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-apd"><tr><td colspan="8">Memuat data...</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+    <main class="workspace">
+      <div id="frame-loader" class="loader-overlay">Memuat modul...</div>
 
-      <!-- TAB: INPUT ALAT -->
-      <section id="sec-apd-input" class="section">
-        <div class="card">
-          <h3>Input Alat Kerja K3 Baru</h3>
-          <form id="form-apd" onsubmit="simpanAPD(event)">
-            <div class="grid-3">
-              <div class="field"><label>Unit Layanan</label><input name="Unit Layanan" value="ULTG Madiun" /></div>
-              <div class="field"><label>Gardu Induk</label><input name="Gardu Induk" value="-" /></div>
-              <div class="field"><label>Nama Barang *</label><select name="Nama Barang" id="sel-barang" required></select></div>
-              <div class="field"><label>Merk</label><input name="Merk" placeholder="Petzl / DBI SALA" /></div>
-              <div class="field"><label>Tipe</label><input name="Tipe" placeholder="Contoh: Vertex" /></div>
-              <div class="field"><label>Serial Number</label><input name="Serial Number" /></div>
-              <div class="field"><label>Made In</label><input name="Made In" /></div>
-              <div class="field"><label>Tahun Perolehan</label><input name="Tahun Perolehan" /></div>
-              <div class="field"><label>Exp</label><input name="Exp" placeholder="MM/YYYY" /></div>
-              <div class="field"><label>Kondisi</label>
-                <select name="Kondisi">
-                  <option value="Baik">Baik</option>
-                  <option value="Expired">Expired</option>
-                  <option value="Kurang Baik / Perlu Perbaikan">Kurang Baik / Perlu Perbaikan</option>
-                  <option value="Rusak / Tidak Layak">Rusak / Tidak Layak</option>
-                </select>
-              </div>
-              <div class="field"><label>Keterangan</label><input name="Keterangan" /></div>
-              <div class="field"><label>Foto Alat</label><input type="file" id="apd-foto" accept="image/*" /></div>
-            </div>
-            <button class="btn btn-accent" type="submit" id="btn-save-apd">Simpan Data Alat</button>
-          </form>
-        </div>
-      </section>
+      <!-- MODUL 1: INVENTARIS ALAT K3 (100% FITUR ASLI) -->
+      <iframe
+        id="frame-inventaris"
+        class="module-frame active"
+        title="Inventaris Alat K3"
+        allow="camera; microphone; clipboard-read; clipboard-write"
+      ></iframe>
 
-      <!-- TAB: INPUT BA -->
-      <section id="sec-ba-input" class="section">
-        <div class="card">
-          <h3>Buat Berita Acara</h3>
-          <form id="form-ba" onsubmit="simpanBA(event)">
-            <div class="grid-3">
-              <div class="field"><label>No BA *</label><input name="No BA" placeholder="003/BA/ULTG-MDN/XII/2026" required /></div>
-              <div class="field"><label>Tanggal *</label><input name="Tanggal" type="date" id="ba-tgl" required /></div>
-              <div class="field"><label>Lokasi / GI *</label><input name="Lokasi / GI" placeholder="GI New Nganjuk" required /></div>
-            </div>
-            <div class="field"><label>Jenis Pekerjaan *</label><input name="Jenis Pekerjaan" placeholder="Serah Terima / Pemeriksaan" required /></div>
-            <div class="field"><label>Uraian Berita Acara *</label><textarea name="Uraian" rows="4" required placeholder="Tuliskan detail pelaksanaan kegiatan..."></textarea></div>
-            <div class="field"><label>Keterangan Tambahan</label><input name="Keterangan" /></div>
-            <div class="grid-2">
-              <div class="field"><label>Penandatangan 1 (Nama - Jabatan)</label><input id="ttd-1" placeholder="WAHYONO TRI PRANOTO - TL K3LKAM" /></div>
-              <div class="field"><label>Penandatangan 2 (Nama - Jabatan)</label><input id="ttd-2" placeholder="Nama - Jabatan" /></div>
-            </div>
-            <div class="field"><label>Dokumentasi Foto (bisa pilih banyak)</label><input type="file" id="ba-fotos" accept="image/*" multiple /></div>
-            <button class="btn btn-accent" type="submit" id="btn-save-ba">Simpan Berita Acara</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- TAB: RIWAYAT BA -->
-      <section id="sec-ba-list" class="section">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <h3 style="margin:0;">Riwayat Berita Acara</h3>
-            <button class="btn btn-outline" onclick="loadData()">Refresh Data</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>No BA</th><th>Tanggal</th><th>Lokasi / GI</th><th>Jenis Pekerjaan</th>
-                  <th>Uraian</th><th>Foto</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-ba"><tr><td colspan="6">Memuat data...</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+      <!-- MODUL 2: BERITA ACARA (100% FITUR ASLI) -->
+      <iframe
+        id="frame-ba"
+        class="module-frame"
+        title="Berita Acara"
+        allow="camera; microphone; clipboard-read; clipboard-write"
+      ></iframe>
     </main>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    // GANTI DENGAN URL WEB APP APPS SCRIPT HASIL DEPLOY KAMU
+    // SATU URL WEB APP APPS SCRIPT UNTUK KEDUA MODUL
     const API_URL = 'https://script.google.com/macros/s/AKfycbwZTlSkqEx4xMVNIv96optV7ZerR7fmrWg3aHtEuTRaJl6LPAQZZLBt6MQ29vVMriJj3g/exec';
-    const AUTH_KEY = 'ultg_madiun_auth';
 
-    let state = { apd: [], materbarang: [], ba: [] };
+    // URL MODUL ASLI (TANPA MERUBAH FITUR DI DALAMNYA)
+    const URL_INVENTARIS = 'https://k4lultgmadiun.github.io/inventaris-alat/';
+    const URL_BA         = 'https://k4lultgmadiun.github.io/BA/';
+
+    const AUTH_KEY        = 'ultg_madiun_auth';
+    const INV_SESSION_KEY = 'k3_madiun_user_session_v1';
 
     function toast(msg) {
       const t = document.getElementById('toast');
@@ -267,180 +210,73 @@
       setTimeout(() => t.style.display = 'none', 3000);
     }
 
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+    function setLoader(show) {
+      document.getElementById('frame-loader').classList.toggle('show', show);
     }
 
-    function bukaTab(id, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('sec-' + id).classList.add('active');
-      if (btn) btn.classList.add('active');
+    function bukaModul(nama) {
+      const isInv = nama === 'inventaris';
+      document.getElementById('btn-inventaris').classList.toggle('active', isInv);
+      document.getElementById('btn-ba').classList.toggle('active', !isInv);
+
+      const fInv = document.getElementById('frame-inventaris');
+      const fBa  = document.getElementById('frame-ba');
+
+      fInv.classList.toggle('active', isInv);
+      fBa.classList.toggle('active', !isInv);
+
+      const targetFrame = isInv ? fInv : fBa;
+      const targetUrl   = isInv ? URL_INVENTARIS : URL_BA;
+
+      if (!targetFrame.src) {
+        setLoader(true);
+        targetFrame.onload = () => setLoader(false);
+        targetFrame.src = targetUrl;
+      } else {
+        setLoader(false);
+      }
     }
 
     async function prosesLogin(e) {
       e.preventDefault();
-      const nip = document.getElementById('login-nip').value.trim();
+      const nip  = document.getElementById('login-nip').value.trim();
       const pass = document.getElementById('login-pass').value.trim();
-      const err = document.getElementById('login-err');
-      const btn = document.getElementById('btn-login');
+      const err  = document.getElementById('login-err');
+      const btn  = document.getElementById('btn-login');
+
       err.style.display = 'none';
-      btn.disabled = true; btn.textContent = 'Memverifikasi...';
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
 
       try {
         const res = await fetch(`${API_URL}?action=login&nip=${encodeURIComponent(nip)}&pass=${encodeURIComponent(pass)}`);
         const json = await res.json();
-        if (!json.ok) throw new Error(json.message || 'Login gagal');
+        if (!json.ok) throw new Error(json.message || 'NIP atau Password salah.');
+
+        // Simpan sesi portal + sesi modul inventaris agar satu kali login
         localStorage.setItem(AUTH_KEY, JSON.stringify(json.user));
+        localStorage.setItem(INV_SESSION_KEY, JSON.stringify(json.user));
         mulaiApp(json.user);
       } catch (ex) {
         err.textContent = ex.message || 'Gagal terhubung ke server.';
         err.style.display = 'block';
       } finally {
-        btn.disabled = false; btn.textContent = 'Masuk';
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
       }
     }
 
     function logout() {
       localStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(INV_SESSION_KEY);
       location.reload();
     }
 
     function mulaiApp(user) {
       document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('app').style.display = 'block';
+      document.getElementById('app').style.display = 'flex';
       document.getElementById('lbl-user').textContent = `${user.nama} (${user.nip})`;
-      document.getElementById('ba-tgl').value = new Date().toISOString().slice(0, 10);
-      loadData();
-    }
-
-    async function loadData() {
-      try {
-        const res = await fetch(`${API_URL}?action=getAll`);
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.message);
-        state.apd = json.apd || [];
-        state.materbarang = json.materbarang || [];
-        state.ba = json.ba || [];
-        renderMasterBarang();
-        renderAPD();
-        renderBA();
-      } catch (ex) {
-        toast('Gagal memuat data: ' + ex.message);
-      }
-    }
-
-    function renderMasterBarang() {
-      const sel = document.getElementById('sel-barang');
-      sel.innerHTML = '<option value="">-- Pilih Nama Barang --</option>' +
-        state.materbarang.map(b => `<option value="${b['Nama Barang']}">${b['Nama Barang']}</option>`).join('');
-    }
-
-    function renderAPD() {
-      const q = (document.getElementById('search-apd').value || '').toLowerCase();
-      const filtered = state.apd.filter(r => JSON.stringify(r).toLowerCase().includes(q));
-      document.getElementById('cnt-apd').textContent = state.apd.length;
-      const tb = document.getElementById('tbody-apd');
-      if (!filtered.length) {
-        tb.innerHTML = '<tr><td colspan="8">Tidak ada data alat.</td></tr>';
-        return;
-      }
-      tb.innerHTML = filtered.map(r => {
-        const k = String(r['Kondisi'] || '');
-        const cls = /baik/i.test(k) && !/kurang/i.test(k) ? 'pill-ok' : (/exp/i.test(k) ? 'pill-exp' : 'pill-warn');
-        const foto = r['Foto URL'] ? `<a href="${r['Foto URL']}" target="_blank">Lihat</a>` : '-';
-        return `<tr>
-          <td>${r['No'] || ''}</td>
-          <td>${r['Unit Layanan'] || ''}<br><small>${r['Gardu Induk'] || '-'}</small></td>
-          <td><strong>${r['Nama Barang'] || ''}</strong></td>
-          <td>${r['Merk'] || ''} ${r['Tipe'] ? '/ ' + r['Tipe'] : ''}</td>
-          <td>${r['Serial Number'] || '-'}</td>
-          <td>${r['Exp'] || '-'}</td>
-          <td><span class="pill ${cls}">${k || '-'}</span></td>
-          <td>${foto}</td>
-        </tr>`;
-      }).join('');
-    }
-
-    function renderBA() {
-      document.getElementById('cnt-ba').textContent = state.ba.length;
-      const tb = document.getElementById('tbody-ba');
-      if (!state.ba.length) {
-        tb.innerHTML = '<tr><td colspan="6">Belum ada Berita Acara.</td></tr>';
-        return;
-      }
-      tb.innerHTML = state.ba.map(r => `<tr>
-        <td><strong>${r['No BA'] || ''}</strong></td>
-        <td>${r['Tanggal'] || ''}</td>
-        <td>${r['Lokasi / GI'] || ''}</td>
-        <td>${r['Jenis Pekerjaan'] || ''}</td>
-        <td>${r['Uraian'] || ''}</td>
-        <td>${r['Jumlah Foto'] || 0} foto</td>
-      </tr>`).join('');
-    }
-
-    async function simpanAPD(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btn-save-apd');
-      btn.disabled = true; btn.textContent = 'Menyimpan...';
-      try {
-        const data = Object.fromEntries(new FormData(e.target).entries());
-        const file = document.getElementById('apd-foto').files[0];
-        if (file) data.fotoBase64 = await fileToBase64(file);
-
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'addAPD', data })
-        });
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.message);
-        toast('Data alat berhasil disimpan!');
-        e.target.reset();
-        await loadData();
-      } catch (ex) {
-        toast('Gagal simpan alat: ' + ex.message);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Simpan Data Alat';
-      }
-    }
-
-    async function simpanBA(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btn-save-ba');
-      btn.disabled = true; btn.textContent = 'Menyimpan...';
-      try {
-        const data = Object.fromEntries(new FormData(e.target).entries());
-        data['Penandatangan'] = [
-          document.getElementById('ttd-1').value.trim(),
-          document.getElementById('ttd-2').value.trim()
-        ].filter(Boolean);
-
-        const files = Array.from(document.getElementById('ba-fotos').files || []);
-        data.fotos = [];
-        for (const f of files) {
-          data.fotos.push({ name: f.name, base64: await fileToBase64(f) });
-        }
-
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'addBA', data })
-        });
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.message);
-        toast('Berita Acara berhasil disimpan!');
-        e.target.reset();
-        document.getElementById('ba-tgl').value = new Date().toISOString().slice(0, 10);
-        await loadData();
-      } catch (ex) {
-        toast('Gagal simpan BA: ' + ex.message);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Simpan Berita Acara';
-      }
+      bukaModul('inventaris');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
