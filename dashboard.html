@@ -608,41 +608,34 @@
         </section>
 
         <!-- 7. INPUT BERITA ACARA -->
-        <section id="page-ba-input" class="page-view">
-          <div class="panel-card">
-            <h2 class="h5 fw-bold mb-3">Input Berita Acara</h2>
-            <form id="formInputBA" onsubmit="simpanBA(event)">
-              <div class="row g-3">
-                <div class="col-md-5"><label class="form-label">No BA *</label><input type="text" id="baNo" class="form-control" required></div>
-                <div class="col-md-3"><label class="form-label">Tanggal *</label><input type="date" id="baTanggal" class="form-control" required></div>
-                <div class="col-md-4"><label class="form-label">Lokasi / GI *</label><input type="text" id="baLokasi" class="form-control" required></div>
-                <div class="col-md-6"><label class="form-label">Jenis Pekerjaan *</label><select id="baJenis" class="form-select"><option>Serah Terima</option><option>Pemeriksaan</option><option>Pemeliharaan</option><option>Gangguan / Kejadian</option></select></div>
-                <div class="col-md-6"><label class="form-label">Keterangan</label><input type="text" id="baKet" class="form-control"></div>
-                <div class="col-12"><label class="form-label">Uraian *</label><textarea id="baUraian" class="form-control" rows="4" required></textarea></div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center mt-4">
-                <div id="notifBA" class="small fw-semibold"></div>
-                <button type="submit" id="btnSimpanBA" class="btn btn-accent px-4">Simpan Berita Acara</button>
-              </div>
-            </form>
-          </div>
-        </section>
+        <section id="page-ba-embed" class="page-view">
+  <div class="panel-card p-0 overflow-hidden" style="background:#f1f5f9;">
+    <iframe
+      id="frameBA"
+      src=""
+      style="width:100%; height:calc(100vh - 110px); min-height:780px; border:none; display:block;"
+      loading="lazy"
+    ></iframe>
+  </div>
+</section>
 
         <!-- 8. ARSIP BERITA ACARA -->
-        <section id="page-ba-daftar" class="page-view">
-          <div class="panel-card">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h2 class="h5 fw-bold mb-0">Arsip Berita Acara</h2>
-              <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatDaftarBA()">Refresh</button>
-            </div>
-            <div class="table-responsive">
-              <table class="table table-hover table-custom align-middle mb-0">
-                <thead><tr><th>No BA</th><th>Tanggal</th><th>Lokasi / GI</th><th>Jenis Pekerjaan</th><th>Uraian</th><th>Keterangan</th></tr></thead>
-                <tbody id="tabelDaftarBA"><tr><td colspan="6" class="text-center text-muted py-4">Memuat arsip...</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+        function bukaTabBA(tab, judul, tombol) {
+  bukaHalaman('page-ba-embed', judul, tombol);
+  const frame = document.getElementById('frameBA');
+  const targetUrl = tab === 'riwayat' ? 'ba.html#riwayat' : 'ba.html#buat';
+
+  if (!frame.dataset.loaded) {
+    frame.src = targetUrl;
+    frame.dataset.loaded = '1';
+  } else {
+    try {
+      frame.contentWindow.switchTab(tab);
+    } catch (e) {
+      frame.src = targetUrl;
+    }
+  }
+}
       </main>
     </div>
   </div>
