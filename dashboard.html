@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Utama - Portal Terpadu K3 & Berita Acara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --border-subtle: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(15, 118, 110, 0.08), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(217, 119, 6, 0.07), transparent 38%),
+        var(--bg-canvas);
+      color: var(--ink-primary);
+      padding: 28px 14px 64px;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      color: #99f6e4;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0;
+    }
+
+    .session-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 260px;
+      max-width: 340px;
+    }
+
+    .session-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .session-meta {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.75);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(15, 118, 110, 0.4);
+      box-shadow: 0 18px 34px -16px rgba(15, 118, 110, 0.25);
+    }
+
+    .menu-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .menu-icon.ba {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: rgba(180, 83, 9, 0.2);
+    }
+
+    .menu-card h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink-primary);
+    }
+
+    .menu-card p {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+
+    .menu-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.12);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .info-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .info-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 576px) {
+      .hero-banner { padding: 20px; }
+      .session-box { width: 100%; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-shell">
+    <!-- Header & Info User Login -->
+    <header class="hero-banner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          PT PLN (PERSERO) • ULTG MADIUN
+        </div>
+        <h1 class="hero-title">Portal Terpadu K3 &amp; Berita Acara</h1>
+        <p class="hero-subtitle">Pilih layanan yang ingin Anda akses di bawah ini.</p>
+      </div>
+
+      <div class="session-box">
+        <div class="session-name" id="userNama">Memuat...</div>
+        <div class="session-meta" id="userNip">-</div>
+        <div class="session-meta" id="userUnit">-</div>
+        <button type="button" class="btn btn-sm btn-outline-light mt-2 py-1 px-3" style="font-size: 0.75rem;" onclick="logoutUser()">
+          Keluar / Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Menu Utama -->
+    <section class="menu-grid">
+      <!-- GANTI href sesuai nama file / URL aplikasi Inventaris Alat K3 Anda -->
+      <a href="alatk3.html" id="linkAlatK3" class="menu-card">
+        <div>
+          <div class="menu-icon">🧰</div>
+          <h2>Inventaris Alat Kerja K3</h2>
+          <p>Input alat baru, monitoring masa expired, riwayat pemeriksaan, dashboard analisa data, dan export laporan Excel/PDF.</p>
+        </div>
+        <span class="menu-cta">Buka Inventaris K3 →</span>
+      </a>
+
+      <!-- GANTI href sesuai nama file / URL aplikasi Berita Acara Anda -->
+      <a href="berita-acara.html" id="linkBeritaAcara" class="menu-card">
+        <div>
+          <div class="menu-icon ba">📄</div>
+          <h2>Berita Acara</h2>
+          <p>Pembuatan, pengelolaan, dan pengarsipan dokumen Berita Acara terintegrasi dengan data personel pada database.</p>
+        </div>
+        <span class="menu-cta" style="color:#b45309;">Buka Berita Acara →</span>
+      </a>
+    </section>
+
+    <!-- Detail Profil User Aktif -->
+    <section class="info-card">
+      <div class="fw-bold small text-dark">Informasi Akun Aktif</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">PUSAT</div>
+          <div class="info-value" id="detailPusat">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">UIT</div>
+          <div class="info-value" id="detailUit">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">UPT</div>
+          <div class="info-value" id="detailUpt">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">ULTG</div>
+          <div class="info-value" id="detailUltg">-</div>
+        </div>
+        <div class="info-item" style="grid-column: 1 / -1;">
+          <div class="info-label">Jabatan</div>
+          <div class="info-value" id="detailJabatan">-</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SESI_LOGIN_STORAGE_KEY = 'k3_madiun_user_session_v1';
+
+    function cekSesiLogin() {
+      const raw = localStorage.getItem(SESI_LOGIN_STORAGE_KEY);
+      if (!raw) {
+        window.location.replace('index.html');
+        return;
+      }
+
+      try {
+        const user = JSON.parse(raw);
+        if (!user || !user.nip) {
+          window.location.replace('index.html');
+          return;
+        }
+
+        document.getElementById('userNama').textContent = user.nama || '-';
+        document.getElementById('userNip').textContent = 'NIP: ' + (user.nip || '-');
+        document.getElementById('userUnit').textContent = [user.upt, user.ultg].filter(Boolean).join(' • ') || '-';
+
+        document.getElementById('detailPusat').textContent = user.pusat || '-';
+        document.getElementById('detailUit').textContent = user.uit || '-';
+        document.getElementById('detailUpt').textContent = user.upt || '-';
+        document.getElementById('detailUltg').textContent = user.ultg || '-';
+        document.getElementById('detailJabatan').textContent = user.jabatan || '-';
+      } catch (e) {
+        localStorage.removeItem(SESI_LOGIN_STORAGE_KEY);
+        window.location.replace('index.html');
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(SESI_LOGIN_STORAGE_KEY);
+      window.location.replace('index.html');
+    }
+
+    document.addEventListener('DOMContentLoaded', cekSesiLogin);
+  </script>
+</body>
+</html>
