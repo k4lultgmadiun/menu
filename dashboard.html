@@ -866,6 +866,47 @@
       return null;
     }
 
+    function hitungSelisihExp_(str) {
+      const dt = parseExp(str);
+      if (!dt) return '';
+
+      const now = new Date();
+      const hariIni = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+
+      const sudahLewat = target < hariIni;
+      let awal = sudahLewat ? new Date(target) : new Date(hariIni);
+      let akhir = sudahLewat ? new Date(hariIni) : new Date(target);
+
+      if (awal.getTime() === akhir.getTime()) {
+        return '<span class="text-danger fw-semibold" style="font-size:0.72rem;">Hari ini</span>';
+      }
+
+      let tahun = akhir.getFullYear() - awal.getFullYear();
+      let bulan = akhir.getMonth() - awal.getMonth();
+      let hari = akhir.getDate() - awal.getDate();
+
+      if (hari < 0) {
+        bulan--;
+        const hariBulanSebelumnya = new Date(akhir.getFullYear(), akhir.getMonth(), 0).getDate();
+        hari += hariBulanSebelumnya;
+      }
+      if (bulan < 0) {
+        tahun--;
+        bulan += 12;
+      }
+
+      const bagian = [];
+      if (tahun > 0) bagian.push(`${tahun} tahun`);
+      if (bulan > 0) bagian.push(`${bulan} bulan`);
+      if (hari > 0) bagian.push(`${hari} hari`);
+
+      const teks = bagian.join(' ');
+      return sudahLewat
+        ? `<span class="text-danger" style="font-size:0.72rem;">Lewat ${teks}</span>`
+        : `<span class="${tahun < 1 ? 'text-warning' : 'text-success'}" style="font-size:0.72rem;">Sisa ${teks}</span>`;
+    }
+
     function cekExpiredOtomatisKondisi() {
       const dt = parseExp(document.getElementById('exp').value);
       if (dt && dt < new Date()) document.getElementById('kondisi').value = 'Expired';
@@ -1079,7 +1120,10 @@
           <td class="fw-semibold">${esc(r.namaBarang)}</td>
           <td>${esc([r.merk, r.tipe].filter(Boolean).join(' / ') || '-')}</td>
           <td>${esc(r.serialNumber || '-')}</td>
-          <td>${esc(r.exp || '-')}</td>
+          <td>
+            <div class="fw-medium">${esc(r.exp || '-')}</div>
+            ${r.exp ? `<div>${hitungSelisihExp_(r.exp)}</div>` : ''}
+          </td>
           <td><span class="badge ${String(r.kondisi).toLowerCase().includes('exp') ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'}">${esc(r.kondisi || '-')}</span></td>
           <td class="text-center text-nowrap">
             <div class="d-inline-flex gap-1">
@@ -1097,7 +1141,8 @@
       document.getElementById('judulDetailAlat').textContent = r.namaBarang || 'Detail Alat';
       const m = String(r.fotoUrl || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
       const imgUrl = m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : r.fotoUrl;
-      const fields = [['No',r.no],['Pusat',r.pusat],['Unit Induk',r.unitInduk],['Unit Pelaksana',r.unitPelaksana],['Unit Layanan',r.unitLayanan],['Gardu Induk',r.garduInduk],['Merk',r.merk],['Tipe',r.tipe],['Serial Number',r.serialNumber],['Made In',r.madeIn],['Exp',r.exp],['Kondisi',r.kondisi],['Keterangan',r.keterangan]];
+      const expText = r.exp ? `${r.exp} (${hitungSelisihExp_(r.exp).replace(/<[^>]+>/g, '')})` : '-';
+      const fields = [['No',r.no],['Pusat',r.pusat],['Unit Induk',r.unitInduk],['Unit Pelaksana',r.unitPelaksana],['Unit Layanan',r.unitLayanan],['Gardu Induk',r.garduInduk],['Merk',r.merk],['Tipe',r.tipe],['Serial Number',r.serialNumber],['Made In',r.madeIn],['Exp',expText],['Kondisi',r.kondisi],['Keterangan',r.keterangan]];
       document.getElementById('isiDetailAlat').innerHTML =
         (imgUrl ? `<div class="detail-alat-foto-wrap"><img class="detail-alat-foto" src="${esc(imgUrl)}" alt="Foto"></div>` : '') +
         `<div class="detail-alat-grid">${fields.map(([k,v]) => `<div class="detail-alat-item"><div class="detail-alat-label">${esc(k)}</div><div class="detail-alat-value">${esc(v || '-')}</div></div>`).join('')}</div>`;
