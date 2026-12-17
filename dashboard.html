@@ -54,27 +54,37 @@
       gap: 18px;
     }
 
-    .hero-badge {
-      display: inline-flex;
+    .brand-row {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 5px 12px;
-      border-radius: 999px;
+      gap: 12px;
       margin-bottom: 10px;
-      color: #99f6e4;
     }
 
-    .hero-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #fbbf24;
+    .pln-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .pln-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
     }
 
     .hero-title {
@@ -233,9 +243,11 @@
     <!-- Header & Info User Login -->
     <header class="hero-banner">
       <div>
-        <div class="hero-badge">
-          <span class="hero-dot"></span>
-          PT PLN (PERSERO) • ULTG MADIUN
+        <div class="brand-row">
+          <div class="pln-logo-box">
+            <img src="https://raw.githubusercontent.com/k4lultgmadiun/BA/main/Logo_PLN.svg" alt="Logo PLN">
+          </div>
+          <div class="brand-text">PT PLN (Persero)</div>
         </div>
         <h1 class="hero-title">Portal Terpadu K3 &amp; Berita Acara</h1>
         <p class="hero-subtitle">Pilih layanan yang ingin Anda akses di bawah ini.</p>
@@ -253,7 +265,6 @@
 
     <!-- Menu Utama -->
     <section class="menu-grid">
-      <!-- GANTI href sesuai nama file / URL aplikasi Inventaris Alat K3 Anda -->
       <a href="alatk3.html" id="linkAlatK3" class="menu-card">
         <div>
           <div class="menu-icon">🧰</div>
@@ -263,7 +274,6 @@
         <span class="menu-cta">Buka Inventaris K3 →</span>
       </a>
 
-      <!-- GANTI href sesuai nama file / URL aplikasi Berita Acara Anda -->
       <a href="berita-acara.html" id="linkBeritaAcara" class="menu-card">
         <div>
           <div class="menu-icon ba">📄</div>
