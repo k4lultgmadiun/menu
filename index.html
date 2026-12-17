@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal K3 & Berita Acara - ULTG Madiun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --accent-teal: #0f766e;
+      --pln-blue: #003b73;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      background: #eef2f6;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* HEADER UTAMA */
+    .portal-header {
+      background: linear-gradient(135deg, #0f172a 0%, #003b73 55%, #134e4a 100%);
+      color: #ffffff;
+      padding: 12px 20px 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+      z-index: 20;
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* MENU UTAMA */
+    .main-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .main-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: none;
+      padding: 9px 18px;
+      border-radius: 10px 10px 0 0;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .main-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .main-nav-btn.active {
+      background: #ffffff;
+      color: var(--bg-dark);
+      border-color: #ffffff;
+    }
+
+    /* BAR SUB-MENU */
+    .sub-nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      z-index: 15;
+    }
+
+    .sub-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .sub-nav-inner.active {
+      display: flex;
+    }
+
+    .sub-nav-btn {
+      background: #f8fafc;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-nav-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .sub-nav-btn.active[data-app="invent"] {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .sub-nav-btn.active[data-app="ba"] {
+      background: var(--pln-blue);
+      border-color: var(--pln-blue);
+      color: #ffffff;
+    }
+
+    .open-tab-link {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .open-tab-link:hover { color: var(--bg-dark); text-decoration: underline; }
+
+    /* AREA KONTEN IFRAME */
+    .workspace {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #eef2f6;
+    }
+
+    .app-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #eef2f6;
+      display: none;
+    }
+
+    .app-frame.active {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .portal-header { padding: 10px 12px 0; }
+      .sub-nav-bar { padding: 8px 12px; }
+      .main-nav-btn { padding: 7px 12px; font-size: 0.82rem; }
+      .sub-nav-btn { padding: 5px 11px; font-size: 0.78rem; }
+      .open-tab-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="portal-header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>PT PLN (PERSERO) — ULTG Madiun</h1>
+        <p>Portal Terpadu Inventaris Alat K3 &amp; Berita Acara</p>
+      </div>
+      <nav class="main-nav" aria-label="Menu Utama">
+        <button type="button" class="main-nav-btn active" id="btnMenuInvent" onclick="switchApp('invent')">
+          Inventaris Alat K3
+        </button>
+        <button type="button" class="main-nav-btn" id="btnMenuBA" onclick="switchApp('ba')">
+          Berita Acara
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="sub-nav-bar">
+    <!-- SUB-MENU INVENTARIS ALAT -->
+    <div class="sub-nav-inner active" id="subNavInvent">
+      <button type="button" class="sub-nav-btn active" data-app="invent" data-sub="input" onclick="switchSub('invent', 'input')">Input Alat</button>
+      <button type="button" class="sub-nav-btn" data-app="invent" data-sub="dashboard" onclick="switchSub('invent', 'dashboard')">Dashboard</button>
+      <button type="button" class="sub-nav-btn" data-app="invent" data-sub="riwayat" onclick="switchSub('invent', 'riwayat')">Riwayat Pemeriksaan</button>
+      <button type="button" class="sub-nav-btn" data-app="invent" data-sub="daftar" onclick="switchSub('invent', 'daftar')">Daftar Seluruh Alat</button>
+      <button type="button" class="sub-nav-btn" data-app="invent" data-sub="analisa" onclick="switchSub('invent', 'analisa')">Analisa Data</button>
+      <button type="button" class="sub-nav-btn" data-app="invent" data-sub="master_user" onclick="switchSub('invent', 'master_user')">Master User</button>
+      <a class="open-tab-link" href="https://k4lultgmadiun.github.io/inventaris-alat/" target="_blank" rel="noopener">Buka Penuh ↗</a>
+    </div>
+
+    <!-- SUB-MENU BERITA ACARA -->
+    <div class="sub-nav-inner" id="subNavBA">
+      <button type="button" class="sub-nav-btn active" data-app="ba" data-sub="buat" onclick="switchSub('ba', 'buat')">Input Berita Acara</button>
+      <button type="button" class="sub-nav-btn" data-app="ba" data-sub="riwayat" onclick="switchSub('ba', 'riwayat')">Riwayat BA</button>
+      <a class="open-tab-link" href="https://k4lultgmadiun.github.io/BA/" target="_blank" rel="noopener">Buka Penuh ↗</a>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <iframe
+      id="frameInvent"
+      class="app-frame active"
+      src="https://k4lultgmadiun.github.io/inventaris-alat/"
+      title="Inventaris Alat Kerja K3"
+      onload="onFrameLoad('invent')"
+    ></iframe>
+
+    <iframe
+      id="frameBA"
+      class="app-frame"
+      src="https://k4lultgmadiun.github.io/BA/"
+      title="Berita Acara UPT Madiun"
+      onload="onFrameLoad('ba')"
+    ></iframe>
+  </main>
+
+  <script>
+    const state = {
+      activeApp: 'invent',
+      inventSub: 'input',
+      baSub: 'buat'
+    };
+
+    function switchApp(app) {
+      state.activeApp = app;
+
+      document.getElementById('btnMenuInvent').classList.toggle('active', app === 'invent');
+      document.getElementById('btnMenuBA').classList.toggle('active', app === 'ba');
+
+      document.getElementById('subNavInvent').classList.toggle('active', app === 'invent');
+      document.getElementById('subNavBA').classList.toggle('active', app === 'ba');
+
+      document.getElementById('frameInvent').classList.toggle('active', app === 'invent');
+      document.getElementById('frameBA').classList.toggle('active', app === 'ba');
+
+      // Sinkronkan sub-tab aktif di dalam iframe
+      if (app === 'invent') applySubToFrame('invent', state.inventSub);
+      else applySubToFrame('ba', state.baSub);
+    }
+
+    function switchSub(app, sub) {
+      if (app === 'invent') state.inventSub = sub;
+      else state.baSub = sub;
+
+      document.querySelectorAll(`.sub-nav-btn[data-app="${app}"]`).forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-sub') === sub);
+      });
+
+      if (state.activeApp !== app) switchApp(app);
+      else applySubToFrame(app, sub);
+    }
+
+    function applySubToFrame(app, sub) {
+      const frame = document.getElementById(app === 'invent' ? 'frameInvent' : 'frameBA');
+      if (!frame || !frame.contentWindow) return;
+
+      try {
+        if (app === 'invent' && typeof frame.contentWindow.pindahTab === 'function') {
+          frame.contentWindow.pindahTab(sub);
+        } else if (app === 'ba' && typeof frame.contentWindow.switchTab === 'function') {
+          frame.contentWindow.switchTab(sub);
+        }
+      } catch (e) {
+        // Fallback jika dibuka lokal (file://) beda origin
+        console.warn('Sinkronisasi tab aktif hanya bekerja saat di-host di domain yang sama:', e.message);
+      }
+    }
+
+    function onFrameLoad(app) {
+      const frame = document.getElementById(app === 'invent' ? 'frameInvent' : 'frameBA');
+      if (!frame || !frame.contentDocument) return;
+
+      try {
+        const doc = frame.contentDocument;
+        const style = doc.createElement('style');
+
+        if (app === 'invent') {
+          // Sembunyikan tab bar bawaan karena sudah ada di portal utama
+          style.textContent = `
+            .top-tabs-bar { display: none !important; }
+            body { padding-top: 14px !important; }
+          `;
+        } else if (app === 'ba') {
+          // Sembunyikan nav-bar & header ganda di BA, tapi tetap tampil saat print
+          style.textContent = `
+            @media screen {
+              header { display: none !important; }
+              .container { margin-top: 14px !important; }
+            }
+          `;
+        }
+        doc.head.appendChild(style);
+
+        // Terapkan sub-menu awal setelah iframe siap
+        applySubToFrame(app, app === 'invent' ? state.inventSub : state.baSub);
+      } catch (e) {
+        console.warn('Tidak bisa menyembunyikan header dalam iframe (beda origin):', e.message);
+      }
+    }
+  </script>
+</body>
+</html>
