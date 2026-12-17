@@ -187,8 +187,6 @@
     .dash-bar-row { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; gap: 10px; align-items: center; margin: 11px 0; font-size: .78rem; }
     .dash-bar-track { height: 10px; border-radius: 99px; background: #e8eef2; overflow: hidden; }
     .dash-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#0f766e,#14b8a6); }
-    .dash-alert-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border-subtle); font-size:.82rem; }
-    .dash-alert-row:last-child { border-bottom:0; }
 
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
     .info-box { background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; }
@@ -360,9 +358,9 @@
                   </div>
                 </div>
                 <div class="row g-3 mb-3">
-                  <div class="col-md-4 col-lg-2"><label class="form-label">Pusat</label><input type="text" id="pusat" class="form-control" value="PLN Pusat"></div>
-                  <div class="col-md-4 col-lg-2"><label class="form-label">Unit Induk</label><input type="text" id="unitInduk" class="form-control" value="UIT JBM"></div>
-                  <div class="col-md-4 col-lg-3"><label class="form-label">Unit Pelaksana</label><input type="text" id="unitPelaksana" class="form-control" value="UPT Madiun"></div>
+                  <div class="col-md-4 col-lg-2"><label class="form-label">Pusat</label><input type="text" id="pusat" class="form-control"></div>
+                  <div class="col-md-4 col-lg-2"><label class="form-label">Unit Induk</label><input type="text" id="unitInduk" class="form-control"></div>
+                  <div class="col-md-4 col-lg-3"><label class="form-label">Unit Pelaksana</label><input type="text" id="unitPelaksana" class="form-control"></div>
                   <div class="col-md-6 col-lg-3"><label class="form-label">Unit Layanan</label><input type="text" id="unitLayanan" class="form-control"></div>
                   <div class="col-md-6 col-lg-2"><label class="form-label">Gardu Induk</label><input type="text" id="garduInduk" class="form-control" value="-"></div>
                 </div>
@@ -627,13 +625,68 @@
   </div>
 
   <script>
-    // GANTI DENGAN URL DEPLOYMENT APPS SCRIPT ANDA (/exec)
+    // URL DEPLOYMENT APPS SCRIPT ANDA (/exec)
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwZTlSkqEx4xMVNIv96optV7ZerR7fmrWg3aHtEuTRaJl6LPAQZZLBt6MQ29vVMriJj3g/exec';
     const SESI_LOGIN_STORAGE_KEY = 'k3_madiun_user_session_v1';
 
     let userAktif = null;
     let daftarMasterBarang = [];
     let daftarSeluruhAlat = [];
+
+    function bersihkanJikaKosong_(val) {
+      const s = String(val || '').trim();
+      return (s === '-' || s.toUpperCase() === 'NULL') ? '' : s;
+    }
+
+    function terapkanHierarkiUnitUser() {
+      if (!userAktif) return;
+
+      const pusat = bersihkanJikaKosong_(userAktif.pusat);
+      const uit   = bersihkanJikaKosong_(userAktif.uit);
+      const upt   = bersihkanJikaKosong_(userAktif.upt);
+      const ultg  = bersihkanJikaKosong_(userAktif.ultg || userAktif.unit);
+
+      const fPusat = document.getElementById('pusat');
+      const fUit   = document.getElementById('unitInduk');
+      const fUpt   = document.getElementById('unitPelaksana');
+      const fUltg  = document.getElementById('unitLayanan');
+      const fGi    = document.getElementById('garduInduk');
+
+      // Reset semua field terlebih dahulu
+      fPusat.value = '';
+      fUit.value   = '';
+      fUpt.value   = '';
+      fUltg.value  = '';
+      fGi.value    = '-';
+
+      // User Pusat: hanya Pusat terisi, Unit Induk/Pelaksana/Layanan kosong
+      const adalahPusat = (!uit && !upt && !ultg) || (String(userAktif.nama || '').toUpperCase().includes('PUSAT') && !uit);
+      if (adalahPusat) {
+        fPusat.value = pusat || 'PLN Pusat';
+        return;
+      }
+
+      // User Unit Induk (UIT): Pusat & UIT terisi, UPT/ULTG kosong
+      if (uit && !upt && !ultg) {
+        fPusat.value = pusat || 'PLN Pusat';
+        fUit.value   = uit;
+        return;
+      }
+
+      // User Unit Pelaksana (UPT): Pusat, UIT, UPT terisi, ULTG kosong
+      if (upt && !ultg) {
+        fPusat.value = pusat || 'PLN Pusat';
+        fUit.value   = uit;
+        fUpt.value   = upt;
+        return;
+      }
+
+      // User Unit Layanan (ULTG): semua sampai Unit Layanan terisi
+      fPusat.value = pusat || 'PLN Pusat';
+      fUit.value   = uit;
+      fUpt.value   = upt;
+      fUltg.value  = ultg;
+    }
 
     function cekSesiLogin() {
       const raw = localStorage.getItem(SESI_LOGIN_STORAGE_KEY);
@@ -651,8 +704,8 @@
         document.getElementById('detailJabatan').textContent = userAktif.jabatan || '-';
         document.getElementById('detailUnit').textContent = unitText;
         document.getElementById('detailRole').textContent = userAktif.role || '-';
-        document.getElementById('unitLayanan').value = userAktif.unit || userAktif.ultg || '';
 
+        terapkanHierarkiUnitUser();
         muatMasterBarang();
         muatSemuaDataAPD();
       } catch (e) {
@@ -859,7 +912,7 @@
         if (res.status === 'success') {
           document.getElementById('formAlatK3').reset();
           document.getElementById('previewFotoBox').style.display = 'none';
-          document.getElementById('unitLayanan').value = userAktif.unit || '';
+          terapkanHierarkiUnitUser();
           muatSemuaDataAPD();
         }
       } finally { overlay.classList.remove('active'); }
