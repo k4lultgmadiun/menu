@@ -131,7 +131,6 @@
     .page-view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* KOMPONEN APD LENGKAP */
     .quick-fill-box {
       background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
       border: 1px solid rgba(15, 118, 110, 0.28);
@@ -197,9 +196,26 @@
       font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em;
       color: var(--ink-secondary); background-color: var(--surface-soft); white-space: nowrap;
     }
+    .table-custom th.sortable { cursor: pointer; user-select: none; transition: background 0.15s; }
+    .table-custom th.sortable:hover { background-color: #e2e8f0; color: var(--ink-primary); }
+    .sort-icon { font-size: 0.65rem; opacity: 0.45; margin-left: 3px; }
+    .sort-icon.active { opacity: 1; color: var(--accent); }
     .table-custom td { font-size: 0.82rem; vertical-align: middle; }
 
-    /* Loading Overlay */
+    /* TOMBOL AKSI SIMBOL CRUD RINGKAS */
+    .btn-icon {
+      width: 28px; height: 28px; padding: 0; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; border: 1px solid transparent; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-icon-view { background: #f0fdfa; border-color: rgba(15,118,110,0.3); color: #0f766e; }
+    .btn-icon-view:hover { background: #0f766e; color: #fff; }
+    .btn-icon-edit { background: #fffbeb; border-color: rgba(217,119,6,0.35); color: #b45309; }
+    .btn-icon-edit:hover { background: #d97706; color: #fff; }
+    .btn-icon-del { background: #fef2f2; border-color: rgba(220,38,38,0.3); color: #b91c1c; }
+    .btn-icon-del:hover { background: #dc2626; color: #fff; }
+
     .loading-overlay {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(4px); z-index: 9999; display: none;
@@ -210,7 +226,6 @@
     .loading-spinner { width: 44px; height: 44px; border: 4px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; margin: 0 auto 14px; animation: putar 0.8s linear infinite; }
     @keyframes putar { to { transform: rotate(360deg); } }
 
-    /* Modal Detail Alat */
     .detail-alat-overlay {
       position: fixed; inset: 0; z-index: 10000; display: none;
       align-items: center; justify-content: center; padding: 18px;
@@ -244,8 +259,8 @@
   <div id="loadingScreen" class="loading-overlay">
     <div class="loading-card">
       <div class="loading-spinner"></div>
-      <div id="loadingTitle" class="fw-bold mb-1">Menyimpan Data...</div>
-      <p id="loadingDesc" class="small text-muted mb-0">Mohon tunggu, sedang memproses ke Spreadsheet &amp; Drive.</p>
+      <div id="loadingTitle" class="fw-bold mb-1">Memproses Data...</div>
+      <p id="loadingDesc" class="small text-muted mb-0">Mohon tunggu, sedang terhubung ke Spreadsheet &amp; Drive.</p>
     </div>
   </div>
 
@@ -274,10 +289,10 @@
           <span class="menu-arrow">▶</span>
         </button>
         <div class="submenu-list open" id="sub-apd">
-          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-input', 'Input Alat Kerja K3', this)">+ Input Alat</button>
+          <button type="button" class="submenu-btn" id="navInputAlat" onclick="batalEditMode(); bukaHalaman('page-apd-input', 'Input Alat Kerja K3', this)">+ Input Alat</button>
           <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-dashboard', 'Dashboard Monitoring K3', this); renderDashboardMonitoring();">Dashboard</button>
           <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-riwayat', 'Riwayat Pemeriksaan K3', this); muatRiwayatPemeriksaan();">Riwayat Pemeriksaan</button>
-          <button type="button" class="submenu-btn" onclick="bukaHalaman('page-apd-daftar', 'Daftar Seluruh Alat K3', this); renderDaftarAlatTersaring();">
+          <button type="button" class="submenu-btn" id="navDaftarAlat" onclick="bukaHalaman('page-apd-daftar', 'Daftar Seluruh Alat K3', this); renderDaftarAlatTersaring();">
             <span>Daftar Seluruh Alat</span>
             <span id="badgeTotalAlat" class="badge rounded-pill bg-warning text-dark">0</span>
           </button>
@@ -327,9 +342,14 @@
           </div>
         </section>
 
-        <!-- 2. INPUT APD (LENGKAP) -->
+        <!-- 2. INPUT / EDIT APD -->
         <section id="page-apd-input" class="page-view">
           <div class="panel-card">
+            <div id="bannerModeEdit" class="alert alert-warning d-none justify-content-between align-items-center py-2 px-3 mb-3">
+              <span class="small fw-semibold">✏️ Mode Edit Data Alat <strong id="labelEditNo"></strong></span>
+              <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2" onclick="batalEditMode()">Batal Edit</button>
+            </div>
+
             <div class="quick-fill-box">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <div>
@@ -348,6 +368,9 @@
             </div>
 
             <form id="formAlatK3" onsubmit="simpanAPD(event)">
+              <input type="hidden" id="editRowNumber" value="">
+              <input type="hidden" id="editFotoUrlLama" value="">
+
               <!-- BAGIAN 1 -->
               <div class="section-block">
                 <div class="section-header">
@@ -381,7 +404,7 @@
                       <div class="col-md-7"><input type="text" id="inputNamaBarangBaru" class="form-control form-control-sm" placeholder="Nama Barang Baru"></div>
                       <div class="col-md-5"><input type="text" id="inputKategoriBaru" class="form-control form-control-sm" placeholder="Kategori (opsional)"></div>
                     </div>
-                    <button type="button" id="btnSimpanMasterBaru" class="btn btn-sm btn-accent" onclick="simpanMasterBaru()">Simpan ke Standar</button>
+                    <button type="button" class="btn btn-sm btn-accent" onclick="simpanMasterBaru()">Simpan ke Standar</button>
                     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="tutupPanelMaster()">Tutup</button>
                   </div>
                   <div id="formEditMaster" style="display: none;">
@@ -390,7 +413,7 @@
                       <div class="col-md-7"><input type="text" id="inputNamaBarangEdit" class="form-control form-control-sm"></div>
                       <div class="col-md-5"><input type="text" id="inputKategoriEdit" class="form-control form-control-sm"></div>
                     </div>
-                    <button type="button" id="btnSimpanMasterEdit" class="btn btn-sm btn-accent" onclick="simpanMasterEdit()">Update Standar</button>
+                    <button type="button" class="btn btn-sm btn-accent" onclick="simpanMasterEdit()">Update Standar</button>
                     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="tutupPanelMaster()">Tutup</button>
                   </div>
                   <div id="notifMaster" class="small mt-2 fw-medium"></div>
@@ -462,7 +485,7 @@
                   </div>
                   <div class="col-md-6"><label class="form-label">Keterangan</label><input type="text" id="keterangan" class="form-control"></div>
                   <div class="col-12">
-                    <label class="form-label">Foto Alat (Opsional)</label>
+                    <label class="form-label">Foto Alat (Opsional — kosongkan saat edit jika tidak ingin ganti foto)</label>
                     <input type="file" id="fotoFile" accept="image/*" class="form-control" onchange="tampilkanPreviewFoto()">
                     <div id="previewFotoBox" class="preview-box">
                       <img id="previewFotoImg" src="" alt="Preview">
@@ -545,7 +568,7 @@
               <div class="col-md-6"><input type="search" id="cariDaftarAlat" class="form-control" placeholder="Cari nama barang, merk, SN, GI..." oninput="renderDaftarAlatTersaring()"></div>
               <div class="col-md-6">
                 <select id="sortExpiredAlat" class="form-select" onchange="renderDaftarAlatTersaring()">
-                  <option value="default">Urutkan: Default</option>
+                  <option value="default">Filter: Semua Data</option>
                   <option value="exp_sudah">Filter: Sudah Expired</option>
                   <option value="exp_segera">Filter: Segera Expired (≤ 1 Tahun)</option>
                 </select>
@@ -553,7 +576,18 @@
             </div>
             <div class="table-responsive">
               <table class="table table-hover table-custom align-middle mb-0">
-                <thead><tr><th>No</th><th>Unit / GI</th><th>Nama Barang</th><th>Merk / Tipe</th><th>Serial Number</th><th>Exp</th><th>Kondisi</th><th>Detail</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th class="sortable" onclick="ubahSortirAlat('no')">NO <span class="sort-icon" id="sort-no">⇅</span></th>
+                    <th class="sortable" onclick="ubahSortirAlat('unit')">UNIT / GI <span class="sort-icon" id="sort-unit">⇅</span></th>
+                    <th class="sortable" onclick="ubahSortirAlat('namaBarang')">NAMA BARANG <span class="sort-icon" id="sort-namaBarang">⇅</span></th>
+                    <th class="sortable" onclick="ubahSortirAlat('merk')">MERK / TIPE <span class="sort-icon" id="sort-merk">⇅</span></th>
+                    <th class="sortable" onclick="ubahSortirAlat('serialNumber')">SERIAL NUMBER <span class="sort-icon" id="sort-serialNumber">⇅</span></th>
+                    <th class="sortable" onclick="ubahSortirAlat('exp')">EXP <span class="sort-icon" id="sort-exp">⇅</span></th>
+                    <th class="sortable" onclick="ubahSortirAlat('kondisi')">KONDISI <span class="sort-icon" id="sort-kondisi">⇅</span></th>
+                    <th class="text-center" style="width: 108px;">AKSI</th>
+                  </tr>
+                </thead>
                 <tbody id="tabelDaftarAlat"><tr><td colspan="8" class="text-center text-muted py-4">Memuat...</td></tr></tbody>
               </table>
             </div>
@@ -625,13 +659,13 @@
   </div>
 
   <script>
-    // URL DEPLOYMENT APPS SCRIPT ANDA (/exec)
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwZTlSkqEx4xMVNIv96optV7ZerR7fmrWg3aHtEuTRaJl6LPAQZZLBt6MQ29vVMriJj3g/exec';
     const SESI_LOGIN_STORAGE_KEY = 'k3_madiun_user_session_v1';
 
     let userAktif = null;
     let daftarMasterBarang = [];
     let daftarSeluruhAlat = [];
+    let sortState = { key: 'no', dir: 'desc' };
 
     function bersihkanJikaKosong_(val) {
       const s = String(val || '').trim();
@@ -640,7 +674,6 @@
 
     function terapkanHierarkiUnitUser() {
       if (!userAktif) return;
-
       const pusat = bersihkanJikaKosong_(userAktif.pusat);
       const uit   = bersihkanJikaKosong_(userAktif.uit);
       const upt   = bersihkanJikaKosong_(userAktif.upt);
@@ -652,40 +685,13 @@
       const fUltg  = document.getElementById('unitLayanan');
       const fGi    = document.getElementById('garduInduk');
 
-      // Reset semua field terlebih dahulu
-      fPusat.value = '';
-      fUit.value   = '';
-      fUpt.value   = '';
-      fUltg.value  = '';
-      fGi.value    = '-';
+      fPusat.value = ''; fUit.value = ''; fUpt.value = ''; fUltg.value = ''; fGi.value = '-';
 
-      // User Pusat: hanya Pusat terisi, Unit Induk/Pelaksana/Layanan kosong
       const adalahPusat = (!uit && !upt && !ultg) || (String(userAktif.nama || '').toUpperCase().includes('PUSAT') && !uit);
-      if (adalahPusat) {
-        fPusat.value = pusat || 'PLN Pusat';
-        return;
-      }
-
-      // User Unit Induk (UIT): Pusat & UIT terisi, UPT/ULTG kosong
-      if (uit && !upt && !ultg) {
-        fPusat.value = pusat || 'PLN Pusat';
-        fUit.value   = uit;
-        return;
-      }
-
-      // User Unit Pelaksana (UPT): Pusat, UIT, UPT terisi, ULTG kosong
-      if (upt && !ultg) {
-        fPusat.value = pusat || 'PLN Pusat';
-        fUit.value   = uit;
-        fUpt.value   = upt;
-        return;
-      }
-
-      // User Unit Layanan (ULTG): semua sampai Unit Layanan terisi
-      fPusat.value = pusat || 'PLN Pusat';
-      fUit.value   = uit;
-      fUpt.value   = upt;
-      fUltg.value  = ultg;
+      if (adalahPusat) { fPusat.value = pusat || 'PLN Pusat'; return; }
+      if (uit && !upt && !ultg) { fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit; return; }
+      if (upt && !ultg) { fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit; fUpt.value = upt; return; }
+      fPusat.value = pusat || 'PLN Pusat'; fUit.value = uit; fUpt.value = upt; fUltg.value = ultg;
     }
 
     function cekSesiLogin() {
@@ -698,7 +704,6 @@
         document.getElementById('sidebarUserNama').textContent = userAktif.nama || '-';
         document.getElementById('sidebarUserNip').textContent = 'NIP: ' + (userAktif.nip || '-');
         document.getElementById('topbarUnit').textContent = unitText;
-
         document.getElementById('detailNama').textContent = userAktif.nama || '-';
         document.getElementById('detailNip').textContent = userAktif.nip || '-';
         document.getElementById('detailJabatan').textContent = userAktif.jabatan || '-';
@@ -752,14 +757,8 @@
       'Nama Barang: Full Body Harness | Merk: Petzl | Tipe: Newton | Serial Number: SN-K3-001 | Made In: Prancis | Berat: 1.1 kg | Tahun Perolehan: 2025 | Tahun Produksi: 2024 | Exp: 31/12/2028 | Kondisi: Baik | Keterangan: Lemari APD',
       'Nama Barang: Tester Tegangan | Merk: Fluke | Tipe: 17B+ | Serial Number: SN-K3-002 | Akurasi: ±0.5% | Range Pengukuran: 0 - 1000 V | Exp: 30/06/2027 | Kondisi: Baik'
     ];
-    function isiContohFormOtomatis(i) {
-      document.getElementById('kotakAutoFillForm').value = CONTOH_AUTO[i] || CONTOH_AUTO[0];
-      terapkanAutoFillDariKotak(true);
-    }
-    function bersihkanKotakAutoFill() {
-      document.getElementById('kotakAutoFillForm').value = '';
-      document.getElementById('notifAutoFillForm').textContent = '';
-    }
+    function isiContohFormOtomatis(i) { document.getElementById('kotakAutoFillForm').value = CONTOH_AUTO[i] || CONTOH_AUTO[0]; terapkanAutoFillDariKotak(); }
+    function bersihkanKotakAutoFill() { document.getElementById('kotakAutoFillForm').value = ''; document.getElementById('notifAutoFillForm').textContent = ''; }
     function terapkanAutoFillDariKotak() {
       const raw = document.getElementById('kotakAutoFillForm').value.trim();
       if (!raw) return;
@@ -775,14 +774,10 @@
         const k = line.slice(0, idx).trim().toLowerCase();
         const v = line.slice(idx + 1).trim();
         const id = map[k];
-        if (id && document.getElementById(id)) {
-          document.getElementById(id).value = v;
-          terisi++;
-        }
+        if (id && document.getElementById(id)) { document.getElementById(id).value = v; terisi++; }
       });
       document.getElementById('notifAutoFillForm').textContent = terisi ? `${terisi} field terisi otomatis.` : 'Format belum dikenali.';
-      cekExpiredOtomatisKondisi();
-      cekDuplikasiLangsung();
+      cekExpiredOtomatisKondisi(); cekDuplikasiLangsung();
     }
 
     // --- MASTER BARANG ---
@@ -828,7 +823,7 @@
       if (res.status === 'success') muatMasterBarang(nama);
     }
 
-    // --- APD ---
+    // --- APD CRUD ---
     function tampilkanPreviewFoto() {
       const file = document.getElementById('fotoFile').files[0];
       const box = document.getElementById('previewFotoBox');
@@ -841,19 +836,26 @@
       };
       r.readAsDataURL(file);
     }
+
     function cekDuplikasiLangsung() {
+      const editRow = Number(document.getElementById('editRowNumber').value || 0);
       const nama = document.getElementById('namaBarang').value.trim().toLowerCase();
       const sn = document.getElementById('serialNumber').value.trim().toLowerCase();
       const notif = document.getElementById('notifDuplikasiLangsung');
       const btn = document.getElementById('btnSubmitForm');
       if (!nama || !sn) { notif.style.display = 'none'; btn.disabled = false; return false; }
-      const dup = daftarSeluruhAlat.find(a => String(a.namaBarang).toLowerCase() === nama && String(a.serialNumber).toLowerCase() === sn);
+      const dup = daftarSeluruhAlat.find(a =>
+        Number(a.rowNumber) !== editRow &&
+        String(a.namaBarang).toLowerCase() === nama &&
+        String(a.serialNumber).toLowerCase() === sn
+      );
       if (dup) {
         notif.textContent = `Duplikat! "${dup.namaBarang}" SN "${dup.serialNumber}" sudah ada (No. ${dup.no}).`;
         notif.style.display = 'block'; btn.disabled = true; return true;
       }
       notif.style.display = 'none'; btn.disabled = false; return false;
     }
+
     function parseExp(str) {
       const s = String(str || '').trim();
       if (!s) return null;
@@ -863,9 +865,76 @@
       if (/^\d{4}$/.test(s)) return new Date(s, 11, 31);
       return null;
     }
+
     function cekExpiredOtomatisKondisi() {
       const dt = parseExp(document.getElementById('exp').value);
       if (dt && dt < new Date()) document.getElementById('kondisi').value = 'Expired';
+    }
+
+    function mulaiEditAlat(idx) {
+      const r = daftarSeluruhAlat[idx];
+      if (!r) return;
+      document.getElementById('editRowNumber').value = r.rowNumber || '';
+      document.getElementById('editFotoUrlLama').value = r.fotoUrl || '';
+      document.getElementById('pusat').value = r.pusat || '';
+      document.getElementById('unitInduk').value = r.unitInduk || '';
+      document.getElementById('unitPelaksana').value = r.unitPelaksana || '';
+      document.getElementById('unitLayanan').value = r.unitLayanan || '';
+      document.getElementById('garduInduk').value = r.garduInduk || '-';
+      document.getElementById('namaBarang').value = r.namaBarang || '';
+      document.getElementById('merk').value = r.merk || '';
+      document.getElementById('tipe').value = r.tipe || '';
+      document.getElementById('serialNumber').value = r.serialNumber || '';
+      document.getElementById('madeIn').value = r.madeIn || '';
+      document.getElementById('akurasi').value = r.akurasi || '';
+      document.getElementById('rangePengukuran').value = r.rangePengukuran || '';
+      document.getElementById('berat').value = r.berat || '';
+      document.getElementById('dimension').value = r.dimension || '';
+      document.getElementById('power').value = r.power || '';
+      document.getElementById('tahunPerolehan').value = r.tahunPerolehan || '';
+      document.getElementById('tahunProduksi').value = r.tahunProduksi || '';
+      document.getElementById('exp').value = r.exp || '';
+      document.getElementById('userManual').value = r.userManual || '';
+      document.getElementById('kalibrasi').value = r.kalibrasi || '';
+      document.getElementById('kondisi').value = r.kondisi || 'Baik';
+      document.getElementById('keterangan').value = r.keterangan || '';
+
+      document.getElementById('labelEditNo').textContent = 'No. ' + (r.no || '');
+      document.getElementById('bannerModeEdit').classList.remove('d-none');
+      document.getElementById('bannerModeEdit').classList.add('d-flex');
+      document.getElementById('btnSubmitForm').textContent = 'Simpan Perubahan';
+      document.getElementById('statusSubmit').textContent = '';
+
+      bukaHalaman('page-apd-input', 'Edit Alat Kerja K3', document.getElementById('navInputAlat'));
+    }
+
+    function batalEditMode() {
+      document.getElementById('editRowNumber').value = '';
+      document.getElementById('editFotoUrlLama').value = '';
+      document.getElementById('bannerModeEdit').classList.add('d-none');
+      document.getElementById('bannerModeEdit').classList.remove('d-flex');
+      document.getElementById('btnSubmitForm').textContent = 'Simpan Data Alat';
+      document.getElementById('formAlatK3').reset();
+      document.getElementById('previewFotoBox').style.display = 'none';
+      terapkanHierarkiUnitUser();
+    }
+
+    async function hapusAlat(idx) {
+      const r = daftarSeluruhAlat[idx];
+      if (!r) return;
+      if (!confirm(`Hapus alat "${r.namaBarang}" (No. ${r.no}${r.serialNumber ? ', SN: ' + r.serialNumber : ''})?`)) return;
+      const overlay = document.getElementById('loadingScreen');
+      overlay.classList.add('active');
+      try {
+        const res = await callApi({ action: 'hapus_apd', rowNumber: r.rowNumber });
+        if (res.status === 'success') {
+          await muatSemuaDataAPD();
+        } else {
+          alert(res.message || 'Gagal menghapus data.');
+        }
+      } finally {
+        overlay.classList.remove('active');
+      }
     }
 
     async function simpanAPD(e) {
@@ -880,8 +949,13 @@
           fotoBase64 = await kompresGambarKeBase64_(f);
           fotoName = f.name.replace(/\.[^.]+$/, '.jpg');
         }
+        const editRow = document.getElementById('editRowNumber').value;
+        const isEdit = !!editRow;
+
         const res = await callApi({
-          action: 'simpan_apd',
+          action: isEdit ? 'edit_apd' : 'simpan_apd',
+          rowNumber: editRow,
+          fotoUrl: document.getElementById('editFotoUrlLama').value,
           pusat: document.getElementById('pusat').value,
           unitInduk: document.getElementById('unitInduk').value,
           unitPelaksana: document.getElementById('unitPelaksana').value,
@@ -906,14 +980,17 @@
           keterangan: document.getElementById('keterangan').value,
           fotoBase64, fotoName
         });
+
         const st = document.getElementById('statusSubmit');
         st.className = res.status === 'success' ? 'small fw-semibold text-success' : 'small fw-semibold text-danger';
         st.textContent = res.message;
+
         if (res.status === 'success') {
-          document.getElementById('formAlatK3').reset();
-          document.getElementById('previewFotoBox').style.display = 'none';
-          terapkanHierarkiUnitUser();
-          muatSemuaDataAPD();
+          batalEditMode();
+          await muatSemuaDataAPD();
+          if (isEdit) {
+            bukaHalaman('page-apd-daftar', 'Daftar Seluruh Alat K3', document.getElementById('navDaftarAlat'));
+          }
         }
       } finally { overlay.classList.remove('active'); }
     }
@@ -934,18 +1011,66 @@
       } catch (e) {}
     }
 
+    function ubahSortirAlat(key) {
+      if (sortState.key === key) {
+        sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortState.key = key;
+        sortState.dir = 'asc';
+      }
+      renderDaftarAlatTersaring();
+    }
+
+    function updateIkonSortir_() {
+      ['no','unit','namaBarang','merk','serialNumber','exp','kondisi'].forEach(k => {
+        const el = document.getElementById('sort-' + k);
+        if (!el) return;
+        if (sortState.key === k) {
+          el.textContent = sortState.dir === 'asc' ? '▲' : '▼';
+          el.classList.add('active');
+        } else {
+          el.textContent = '⇅';
+          el.classList.remove('active');
+        }
+      });
+    }
+
     function renderDaftarAlatTersaring() {
+      updateIkonSortir_();
       const q = (document.getElementById('cariDaftarAlat').value || '').toLowerCase();
       const mode = document.getElementById('sortExpiredAlat').value;
       const now = new Date();
       const oneYr = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate());
+
       let list = daftarSeluruhAlat.filter(r =>
-        (r.namaBarang + ' ' + r.merk + ' ' + r.serialNumber + ' ' + r.garduInduk + ' ' + r.unitLayanan).toLowerCase().includes(q)
+        (r.namaBarang + ' ' + r.merk + ' ' + r.tipe + ' ' + r.serialNumber + ' ' + r.garduInduk + ' ' + r.unitLayanan).toLowerCase().includes(q)
       );
       if (mode === 'exp_sudah') list = list.filter(r => { const d = parseExp(r.exp); return d && d < now; });
       if (mode === 'exp_segera') list = list.filter(r => { const d = parseExp(r.exp); return d && d >= now && d <= oneYr; });
+
+      const mult = sortState.dir === 'asc' ? 1 : -1;
+      list.sort((a, b) => {
+        if (sortState.key === 'no') {
+          return (Number(a.no || 0) - Number(b.no || 0)) * mult;
+        }
+        if (sortState.key === 'exp') {
+          const da = parseExp(a.exp); const db = parseExp(b.exp);
+          if (!da && !db) return 0;
+          if (!da) return 1;
+          if (!db) return -1;
+          return (da.getTime() - db.getTime()) * mult;
+        }
+        const getVal = (r) => {
+          if (sortState.key === 'unit') return [r.unitLayanan, r.garduInduk].filter(x => x && x !== '-').join(' / ');
+          if (sortState.key === 'merk') return [r.merk, r.tipe].filter(Boolean).join(' / ');
+          return String(r[sortState.key] || '');
+        };
+        return getVal(a).localeCompare(getVal(b), 'id', { sensitivity: 'base' }) * mult;
+      });
+
       const tbody = document.getElementById('tabelDaftarAlat');
       if (!list.length) { tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Tidak ada data.</td></tr>'; return; }
+
       tbody.innerHTML = list.slice(0, 200).map(r => {
         const idx = daftarSeluruhAlat.indexOf(r);
         return `<tr>
@@ -956,7 +1081,13 @@
           <td>${esc(r.serialNumber || '-')}</td>
           <td>${esc(r.exp || '-')}</td>
           <td><span class="badge ${String(r.kondisi).toLowerCase().includes('exp') ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'}">${esc(r.kondisi || '-')}</span></td>
-          <td><button type="button" class="btn btn-sm btn-outline-accent py-0 px-2" onclick="bukaDetailAlat(${idx})">Detail</button></td>
+          <td class="text-center text-nowrap">
+            <div class="d-inline-flex gap-1">
+              <button type="button" class="btn-icon btn-icon-view" title="Lihat Detail" onclick="bukaDetailAlat(${idx})">👁</button>
+              <button type="button" class="btn-icon btn-icon-edit" title="Edit Data" onclick="mulaiEditAlat(${idx})">✏️</button>
+              <button type="button" class="btn-icon btn-icon-del" title="Hapus Data" onclick="hapusAlat(${idx})">🗑</button>
+            </div>
+          </td>
         </tr>`;
       }).join('');
     }
@@ -966,7 +1097,7 @@
       document.getElementById('judulDetailAlat').textContent = r.namaBarang || 'Detail Alat';
       const m = String(r.fotoUrl || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
       const imgUrl = m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : r.fotoUrl;
-      const fields = [['No',r.no],['Unit',r.unitLayanan],['Gardu Induk',r.garduInduk],['Merk',r.merk],['Tipe',r.tipe],['Serial Number',r.serialNumber],['Made In',r.madeIn],['Exp',r.exp],['Kondisi',r.kondisi],['Keterangan',r.keterangan]];
+      const fields = [['No',r.no],['Pusat',r.pusat],['Unit Induk',r.unitInduk],['Unit Pelaksana',r.unitPelaksana],['Unit Layanan',r.unitLayanan],['Gardu Induk',r.garduInduk],['Merk',r.merk],['Tipe',r.tipe],['Serial Number',r.serialNumber],['Made In',r.madeIn],['Exp',r.exp],['Kondisi',r.kondisi],['Keterangan',r.keterangan]];
       document.getElementById('isiDetailAlat').innerHTML =
         (imgUrl ? `<div class="detail-alat-foto-wrap"><img class="detail-alat-foto" src="${esc(imgUrl)}" alt="Foto"></div>` : '') +
         `<div class="detail-alat-grid">${fields.map(([k,v]) => `<div class="detail-alat-item"><div class="detail-alat-label">${esc(k)}</div><div class="detail-alat-value">${esc(v || '-')}</div></div>`).join('')}</div>`;
