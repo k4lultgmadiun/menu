@@ -305,9 +305,9 @@
           <span class="menu-arrow">▶</span>
         </button>
         <div class="submenu-list open" id="sub-ba">
-  <button type="button" class="submenu-btn" onclick="bukaTabBA('buat', 'Input Berita Acara', this)">+ Input Berita Acara</button>
-  <button type="button" class="submenu-btn" onclick="bukaTabBA('riwayat', 'Arsip Berita Acara', this)">Arsip Berita Acara</button>
-</div>
+          <button type="button" class="submenu-btn" onclick="bukaTabBA('buat', 'Input Berita Acara', this)">+ Input Berita Acara</button>
+          <button type="button" class="submenu-btn" onclick="bukaTabBA('riwayat', 'Arsip Berita Acara', this)">Arsip Berita Acara</button>
+        </div>
       </nav>
 
       <div class="sidebar-footer">
@@ -607,35 +607,17 @@
           </div>
         </section>
 
-        <!-- 7. INPUT BERITA ACARA -->
+        <!-- 7. BERITA ACARA (EMBED) -->
         <section id="page-ba-embed" class="page-view">
-  <div class="panel-card p-0 overflow-hidden" style="background:#f1f5f9;">
-    <iframe
-      id="frameBA"
-      src=""
-      style="width:100%; height:calc(100vh - 110px); min-height:780px; border:none; display:block;"
-      loading="lazy"
-    ></iframe>
-  </div>
-</section>
-
-        <!-- 8. ARSIP BERITA ACARA -->
-        function bukaTabBA(tab, judul, tombol) {
-  bukaHalaman('page-ba-embed', judul, tombol);
-  const frame = document.getElementById('frameBA');
-  const targetUrl = tab === 'riwayat' ? 'ba.html#riwayat' : 'ba.html#buat';
-
-  if (!frame.dataset.loaded) {
-    frame.src = targetUrl;
-    frame.dataset.loaded = '1';
-  } else {
-    try {
-      frame.contentWindow.switchTab(tab);
-    } catch (e) {
-      frame.src = targetUrl;
-    }
-  }
-}
+          <div class="panel-card p-0 overflow-hidden" style="background:#f1f5f9;">
+            <iframe
+              id="frameBA"
+              src=""
+              style="width:100%; height:calc(100vh - 110px); min-height:780px; border:none; display:block;"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -1211,27 +1193,22 @@
       </tr>`).join('') : '<tr><td colspan="8" class="text-center text-muted py-4">Belum ada riwayat.</td></tr>';
     }
 
-    // --- BERITA ACARA ---
-    async function simpanBA(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btnSimpanBA'); btn.disabled = true;
-      const res = await callApi({
-        action: 'simpan_ba',
-        noBa: document.getElementById('baNo').value, tanggal: document.getElementById('baTanggal').value,
-        lokasiGi: document.getElementById('baLokasi').value, jenisPekerjaan: document.getElementById('baJenis').value,
-        uraian: document.getElementById('baUraian').value, keterangan: document.getElementById('baKet').value
-      });
-      btn.disabled = false;
-      document.getElementById('notifBA').textContent = res.message;
-      if (res.status === 'success') document.getElementById('formInputBA').reset();
-    }
-    async function muatDaftarBA() {
-      const res = await callApi({ action: 'get_ba' });
-      const data = res.data || [];
-      document.getElementById('tabelDaftarBA').innerHTML = data.length ? data.map(r => `<tr>
-        <td class="fw-semibold">${esc(r.noBa)}</td><td>${esc(r.tanggal)}</td><td>${esc(r.lokasiGi)}</td>
-        <td>${esc(r.jenisPekerjaan)}</td><td style="white-space:pre-line;">${esc(r.uraian)}</td><td>${esc(r.keterangan)}</td>
-      </tr>`).join('') : '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada arsip.</td></tr>';
+    // --- BERITA ACARA (EMBED ba.html) ---
+    function bukaTabBA(tab, judul, tombol) {
+      bukaHalaman('page-ba-embed', judul, tombol);
+      const frame = document.getElementById('frameBA');
+      const targetUrl = tab === 'riwayat' ? 'ba.html#riwayat' : 'ba.html#buat';
+
+      if (!frame.dataset.loaded) {
+        frame.src = targetUrl;
+        frame.dataset.loaded = '1';
+      } else {
+        try {
+          frame.contentWindow.switchTab(tab);
+        } catch (e) {
+          frame.src = targetUrl;
+        }
+      }
     }
 
     function toggleSubmenu(id, btn) { document.getElementById(id).classList.toggle('open'); btn.classList.toggle('open'); }
