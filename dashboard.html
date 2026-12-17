@@ -964,13 +964,17 @@
     }
 
     function getLevelUser_() {
-      const uit  = normUnit_(userAktif?.uit);
-      const upt  = normUnit_(userAktif?.upt);
-      const ultg = normUnit_(userAktif?.ultg || userAktif?.unit);
-      if (ultg) return { level: 'ULTG', uit, upt, ultg };
-      if (upt)  return { level: 'UPT',  uit, upt, ultg: '' };
-      if (uit)  return { level: 'UIT',  uit, upt: '', ultg: '' };
-      return { level: 'PUSAT', uit: '', upt: '', ultg: '' };
+      const uit   = normUnit_(userAktif?.uit);
+      const upt   = normUnit_(userAktif?.upt);
+      const ultg  = normUnit_(userAktif?.ultg || userAktif?.unit);
+      const giRaw = normUnit_(userAktif?.gi);
+      const gis   = giRaw ? giRaw.split(',').map(s => normUnit_(s)).filter(Boolean) : [];
+
+      if (gis.length > 0) return { level: 'GI',    uit, upt, ultg, gis };
+      if (ultg)           return { level: 'ULTG',  uit, upt, ultg, gis: [] };
+      if (upt)            return { level: 'UPT',   uit, upt, ultg: '', gis: [] };
+      if (uit)            return { level: 'UIT',   uit, upt: '', ultg: '', gis: [] };
+      return { level: 'PUSAT', uit: '', upt: '', ultg: '', gis: [] };
     }
 
     function cekAksesAlat_(r, scopeMode) {
@@ -994,9 +998,14 @@
         if (scopeMode === 'ONLY_MINE') return !aUltg && !aGi;
         return true;
       }
-      if (aUltg !== u.ultg) return false;
-      if (scopeMode === 'ONLY_MINE') return !aGi;
-      return true;
+      if (u.level === 'ULTG') {
+        if (aUltg !== u.ultg) return false;
+        if (scopeMode === 'ONLY_MINE') return !aGi;
+        return true;
+      }
+      // Level GI: hanya tampilkan alat yang berada di GI milik user
+      if (u.ultg && aUltg !== u.ultg) return false;
+      return u.gis.includes(aGi);
     }
 
     function getAlatSesuaiScope_() {
@@ -1063,13 +1072,14 @@
       }
     }
 
-    function cekSesiLogin() {
+function cekSesiLogin() {
       const raw = localStorage.getItem(SESI_LOGIN_STORAGE_KEY);
       if (!raw) { window.location.replace('index.html'); return; }
       try {
         userAktif = JSON.parse(raw);
         if (!userAktif || !userAktif.nip) { window.location.replace('index.html'); return; }
-        const unitText = userAktif.unit || [userAktif.upt, userAktif.ultg].filter(Boolean).join(' • ') || '-';
+        const giClean = bersihkanJikaKosong_(userAktif.gi);
+        const unitText = [userAktif.upt, userAktif.ultg, giClean].filter(Boolean).join(' • ') || '-';
         document.getElementById('sidebarUserNama').textContent = userAktif.nama || '-';
         document.getElementById('sidebarUserNip').textContent = 'NIP: ' + (userAktif.nip || '-');
         document.getElementById('topbarUnit').textContent = unitText;
@@ -1077,7 +1087,7 @@
         document.getElementById('detailNip').textContent = userAktif.nip || '-';
         document.getElementById('detailJabatan').textContent = userAktif.jabatan || '-';
         document.getElementById('detailUnit').textContent = unitText;
-        document.getElementById('detailGi').textContent = userAktif.gi || '-';
+        document.getElementById('detailGi').textContent = giClean || '-';
 
         terapkanHierarkiUnitUser();
         muatMasterBarang();
