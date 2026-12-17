@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Portal Terpadu K3 & Berita Acara - ULTG Madiun</title>
+  <title>LOGIN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
 
     .login-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 400px;
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
@@ -59,29 +59,6 @@
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-7px); }
       40%, 80% { transform: translateX(7px); }
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: var(--accent-soft);
-      border: 1px solid rgba(15, 118, 110, 0.22);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      color: var(--accent);
-    }
-
-    .hero-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #f59e0b;
     }
 
     .form-label {
@@ -151,7 +128,6 @@
       cursor: pointer;
     }
 
-    /* Alert Gagal Inline */
     .alert-gagal-box {
       display: none;
       align-items: flex-start;
@@ -170,7 +146,6 @@
       display: flex;
     }
 
-    /* Toast Notifikasi Modern */
     .toast-container-k3 {
       position: fixed;
       top: 20px;
@@ -226,7 +201,6 @@
       color: var(--accent);
     }
 
-    /* Loading Screen */
     .loading-overlay {
       position: fixed;
       inset: 0;
@@ -248,7 +222,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 28px 32px;
-      max-width: 380px;
+      max-width: 340px;
       width: 100%;
       text-align: center;
       box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.4);
@@ -286,8 +260,8 @@
   <div id="loadingScreenInput" class="loading-overlay" role="status" aria-live="polite">
     <div class="loading-card">
       <div class="loading-spinner"></div>
-      <div id="loadingTitleInput" class="loading-title">Memverifikasi Login...</div>
-      <p id="loadingDescInput" class="loading-desc">Mohon tunggu, sedang memeriksa NIP pada database Google Sheets.</p>
+      <div id="loadingTitleInput" class="loading-title">Memverifikasi...</div>
+      <p id="loadingDescInput" class="loading-desc">Mohon tunggu sebentar.</p>
     </div>
   </div>
 
@@ -296,12 +270,7 @@
 
   <!-- Halaman Login -->
   <div id="halamanLogin" class="login-card">
-    <div class="hero-badge">
-      <span class="hero-dot"></span>
-      Login Sistem Inventaris K3
-    </div>
-    <h1 class="h4 fw-bold mb-1">Masuk Aplikasi K3</h1>
-    <p class="text-muted small mb-4">Gunakan NIP sebagai User dan Password sesuai data sheet <strong>user</strong>.</p>
+    <h1 class="h4 fw-bold text-center mb-4">LOGIN</h1>
 
     <div id="alertGagalBox" class="alert-gagal-box" role="alert">
       <span style="font-weight:700;">!</span>
@@ -310,13 +279,13 @@
 
     <form id="formLoginNip" onsubmit="tanganiLoginNip(event)" autocomplete="off">
       <div class="mb-3">
-        <label for="loginNip" class="form-label">User / NIP</label>
-        <input type="text" id="loginNip" class="form-control" placeholder="Contoh: 0022449ZY" required>
+        <label for="loginNip" class="form-label">User</label>
+        <input type="text" id="loginNip" class="form-control" required>
       </div>
-      <div class="mb-3">
-        <label for="loginPassword" class="form-label">Password (NIP)</label>
+      <div class="mb-4">
+        <label for="loginPassword" class="form-label">Password</label>
         <div class="position-relative">
-          <input type="password" id="loginPassword" class="form-control pe-5" placeholder="Masukkan NIP" required>
+          <input type="password" id="loginPassword" class="form-control pe-5" required>
           <button type="button" id="btnTogglePass" class="toggle-pass-btn" onclick="toggleLihatPassword()">Lihat</button>
         </div>
       </div>
@@ -336,7 +305,7 @@
       btn.textContent = isPass ? 'Tutup' : 'Lihat';
     }
 
-    function tampilkanLoading(aktif, judul = 'Memverifikasi Login...', desc = 'Mohon tunggu, sedang memeriksa NIP pada database Google Sheets.') {
+    function tampilkanLoading(aktif, judul = 'Memverifikasi...', desc = 'Mohon tunggu sebentar.') {
       const overlay = document.getElementById('loadingScreenInput');
       document.getElementById('loadingTitleInput').textContent = judul;
       document.getElementById('loadingDescInput').textContent = desc;
@@ -396,7 +365,7 @@
       const btn = document.getElementById('btnLoginSubmit');
 
       if (!nip || !password) {
-        tampilkanGagal('NIP dan Password wajib diisi.');
+        tampilkanGagal('User dan Password wajib diisi.');
         return;
       }
 
@@ -416,7 +385,7 @@
         try {
           data = JSON.parse(text);
         } catch (err) {
-          throw new Error('Respons server bukan JSON valid. Pastikan Deployment Apps Script versi terbaru dan akses Anyone.');
+          throw new Error('Respons server bukan JSON valid.');
         }
 
         if (data.status === 'success') {
@@ -431,17 +400,16 @@
           };
           localStorage.setItem(SESI_LOGIN_STORAGE_KEY, JSON.stringify(userData));
           tampilkanToast('Login Berhasil', `Selamat datang, ${data.nama || data.nip}!`, 'success');
-          tampilkanLoading(true, 'Login Berhasil!', 'Membuka halaman menu utama...');
+          tampilkanLoading(true, 'Login Berhasil!', 'Membuka dashboard...');
 
           setTimeout(() => {
-            // Sesuaikan nama file tujuan di GitHub Pages Anda
             window.location.href = 'dashboard.html';
           }, 850);
         } else {
           tampilkanLoading(false);
           btn.disabled = false;
           btn.textContent = 'Login';
-          tampilkanGagal(data.message || 'NIP atau Password salah.');
+          tampilkanGagal(data.message || 'User atau Password salah.');
         }
       } catch (err) {
         tampilkanLoading(false);
