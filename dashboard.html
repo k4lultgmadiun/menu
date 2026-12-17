@@ -1780,7 +1780,7 @@
     }
 
     function baBuildDocHtml(d) {
-      const ttdHtml = (d.ttd || []).map(t => `<div class="print-ttd-card"><div class="print-ttd-jabatan">${esc(t.jabatan || '-')}</div><div class="print-ttd-sig-box">${t.data ? `<img src="${t.data}">` : '<span>(Tanda tangan)</span>'}</div><div class="print-ttd-nama">${esc(t.nama || '-')}</div></div>`).join('');
+      const ttdHtml = (d.ttd || []).map(t => `<div class="print-ttd-card"><div class="print-ttd-jabatan">${esc(t.jabatan || '-')}</div><div class="print-ttd-sig-box">${t.data ? `<img src="${t.data}">` : ''}</div><div class="print-ttd-nama">${esc(t.nama || '-')}</div></div>`).join('');
       const fotoHtml = (d.foto || []).map((f, i) => `<div class="print-foto-item">${f.data ? `<img src="${f.data}">` : ''}<div>${esc(f.nama || `Foto ${i+1}`)}</div></div>`).join('');
       return `<div class="ba-doc-sheet">
         <div class="print-kop">
