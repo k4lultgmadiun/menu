@@ -1072,7 +1072,7 @@
       }
     }
 
-function cekSesiLogin() {
+    function cekSesiLogin() {
       const raw = localStorage.getItem(SESI_LOGIN_STORAGE_KEY);
       if (!raw) { window.location.replace('index.html'); return; }
       try {
@@ -1883,11 +1883,29 @@ function cekSesiLogin() {
       if (clearMsg) document.getElementById('baStatusMsg').textContent = '';
     }
 
+    function baCekAksesUnit_(item) {
+      const u = getLevelUser_();
+      const itemUnit = normUnit_(item.ultg);
+      const itemLokasi = normUnit_(item.lokasi);
+
+      if (u.level === 'PUSAT') return true;
+      if (u.level === 'UIT') return true;
+      if (u.level === 'UPT') {
+        return itemUnit.includes('UPT MADIUN') || itemUnit.includes('ULTG') || itemLokasi.includes('GI ');
+      }
+      if (u.level === 'ULTG') {
+        return itemUnit === u.ultg;
+      }
+      if (u.level === 'GI') {
+        return u.gis.some(g => itemLokasi.includes(g) || g.includes(itemLokasi));
+      }
+      return false;
+    }
+
     async function baLoadRiwayat() {
       try {
         const res = await callApi({ action: 'list' });
         baRiwayatCache = Array.isArray(res.data) ? res.data : [];
-        document.getElementById('badgeTotalBA').textContent = baRiwayatCache.length;
         baRenderTable();
       } catch (e) {
         document.getElementById('baRiwayatBody').innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">Gagal memuat arsip BA.</td></tr>`;
@@ -1914,7 +1932,11 @@ function cekSesiLogin() {
       const ultg = (document.getElementById('baFilterUltg').value || '').toUpperCase();
       const dFrom = document.getElementById('baFilterDateFrom').value;
       const dTo = document.getElementById('baFilterDateTo').value;
-      let list = baRiwayatCache.filter(item => {
+
+      const listAkses = baRiwayatCache.filter(item => baCekAksesUnit_(item));
+      document.getElementById('badgeTotalBA').textContent = listAkses.length;
+
+      let list = listAkses.filter(item => {
         if (ultg && String(item.ultg || '').toUpperCase() !== ultg) return false;
         if (q && ![item.nomor, item.ultg, item.tanggal, item.lokasi, item.jenis].join(' ').toLowerCase().includes(q)) return false;
         if (dFrom && String(item.tanggal || '') < dFrom) return false;
@@ -1928,7 +1950,7 @@ function cekSesiLogin() {
           return String(a[baSortState.key] || '').localeCompare(String(b[baSortState.key] || ''), 'id', { numeric: true }) * mult;
         });
       }
-      document.getElementById('baRiwayatStatus').textContent = `Menampilkan ${list.length} dari ${baRiwayatCache.length} data Berita Acara.`;
+      document.getElementById('baRiwayatStatus').textContent = `Menampilkan ${list.length} dari ${listAkses.length} data Berita Acara.`;
       const tbody = document.getElementById('baRiwayatBody');
       if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Tidak ada data Berita Acara.</td></tr>'; return; }
       tbody.innerHTML = list.map(item => `<tr>
