@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu Utama - Portal Terpadu K3 & Berita Acara</title>
+  <title>Portal Terpadu K3 & Berita Acara - PT PLN (Persero)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +13,8 @@
       --bg-canvas: #eef2f6;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
+      --sidebar-bg: #0f172a;
+      --sidebar-hover: rgba(255, 255, 255, 0.08);
       --ink-primary: #0f172a;
       --ink-secondary: #475569;
       --ink-muted: #64748b;
@@ -20,6 +22,8 @@
       --accent-hover: #115e59;
       --accent-soft: #f0fdfa;
       --border-subtle: #e2e8f0;
+      --ring-accent: rgba(15, 118, 110, 0.16);
+      --sidebar-width: 270px;
     }
 
     * { box-sizing: border-box; }
@@ -27,51 +31,54 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 10% 0%, rgba(15, 118, 110, 0.08), transparent 42%),
-        radial-gradient(circle at 90% 10%, rgba(217, 119, 6, 0.07), transparent 38%),
+        radial-gradient(circle at 10% 0%, rgba(15, 118, 110, 0.06), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(217, 119, 6, 0.05), transparent 38%),
         var(--bg-canvas);
       color: var(--ink-primary);
-      padding: 28px 14px 64px;
+      margin: 0;
       min-height: 100vh;
     }
 
-    .app-shell {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 26px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+    /* Layout Utama */
+    .layout-wrapper {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+      min-height: 100vh;
     }
 
-    .brand-row {
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #113636 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 1040;
+      transition: transform 0.25s ease;
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.18);
+    }
+
+    .sidebar-brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+      padding: 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .pln-logo-box {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: #ffffff;
-      padding: 5px;
+      padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .pln-logo-box img {
@@ -80,237 +87,532 @@
       object-fit: contain;
     }
 
-    .brand-text {
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-    }
-
-    .hero-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 4px;
-    }
-
-    .hero-subtitle {
-      font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.78);
-      margin: 0;
-    }
-
-    .session-box {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      padding: 12px 16px;
-      min-width: 260px;
-      max-width: 340px;
-    }
-
-    .session-name {
+    .brand-title {
       font-size: 0.9rem;
       font-weight: 700;
+      line-height: 1.2;
       color: #ffffff;
-      line-height: 1.25;
     }
 
-    .session-meta {
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.75);
-      margin-top: 2px;
-      line-height: 1.35;
+    .brand-sub {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.65);
     }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
     }
 
-    .menu-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 26px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.15);
-      transition: all 0.2s ease;
+    .nav-section-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.45);
+      padding: 10px 10px 6px;
     }
 
-    .menu-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(15, 118, 110, 0.4);
-      box-shadow: 0 18px 34px -16px rgba(15, 118, 110, 0.25);
-    }
-
-    .menu-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(15, 118, 110, 0.2);
+    .menu-item-btn, .menu-group-toggle {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      margin-bottom: 4px;
     }
 
-    .menu-icon.ba {
-      background: #fffbeb;
-      color: #b45309;
-      border-color: rgba(180, 83, 9, 0.2);
+    .menu-item-btn:hover, .menu-group-toggle:hover {
+      background: var(--sidebar-hover);
+      color: #ffffff;
     }
 
-    .menu-card h2 {
-      font-size: 1.12rem;
+    .menu-item-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -6px rgba(15, 118, 110, 0.7);
+    }
+
+    .menu-label-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-arrow {
+      font-size: 0.72rem;
+      opacity: 0.7;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-group-toggle.open .menu-arrow {
+      transform: rotate(90deg);
+    }
+
+    .submenu-list {
+      display: none;
+      padding-left: 16px;
+      margin: 2px 0 8px 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .submenu-list.open {
+      display: block;
+    }
+
+    .submenu-btn {
+      width: 100%;
+      display: block;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.81rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .submenu-btn:hover {
+      background: var(--sidebar-hover);
+      color: #ffffff;
+    }
+
+    .submenu-btn.active {
+      background: rgba(20, 184, 166, 0.22);
+      color: #99f6e4;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .user-mini-name {
+      font-size: 0.84rem;
       font-weight: 700;
-      margin: 0 0 8px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .user-mini-nip {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 2px;
+    }
+
+    /* Area Konten */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .btn-mobile-menu {
+      display: none;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--ink-primary);
     }
 
-    .menu-card p {
-      font-size: 0.86rem;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-      margin: 0 0 18px;
+    .content-container {
+      padding: 24px;
+      max-width: 1120px;
+      width: 100%;
     }
 
-    .menu-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .info-card {
+    .panel-card {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 20px 24px;
+      border-radius: 16px;
+      padding: 24px;
       box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.12);
+      margin-bottom: 20px;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-label {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-control, .form-select {
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface-soft);
+      font-size: 0.88rem;
+      padding: 9px 12px;
+    }
+
+    .form-control:focus, .form-select:focus {
+      background-color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--ring-accent);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
     }
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
-      margin-top: 12px;
     }
 
-    .info-item {
+    .info-box {
       background: var(--surface-soft);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 12px 14px;
     }
 
     .info-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--ink-muted);
-      margin-bottom: 2px;
+      letter-spacing: 0.04em;
     }
 
     .info-value {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--ink-primary);
+      margin-top: 2px;
       overflow-wrap: anywhere;
     }
 
-    @media (max-width: 576px) {
-      .hero-banner { padding: 20px; }
-      .session-box { width: 100%; max-width: none; }
+    /* Overlay Sidebar Mobile */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 1035;
+    }
+
+    @media (max-width: 991.98px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-backdrop.open {
+        display: block;
+      }
+      .main-area {
+        margin-left: 0;
+      }
+      .btn-mobile-menu {
+        display: inline-flex;
+        align-items: center;
+      }
+      .content-container {
+        padding: 16px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <main class="app-shell">
-    <!-- Header & Info User Login -->
-    <header class="hero-banner">
-      <div>
-        <div class="brand-row">
-          <div class="pln-logo-box">
-            <img src="https://raw.githubusercontent.com/k4lultgmadiun/BA/main/Logo_PLN.svg" alt="Logo PLN">
-          </div>
-          <div class="brand-text">PT PLN (Persero)</div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+  <div class="layout-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="pln-logo-box">
+          <img src="https://raw.githubusercontent.com/k4lultgmadiun/BA/main/Logo_PLN.svg" alt="Logo PLN">
         </div>
-        <h1 class="hero-title">Portal Terpadu K3 &amp; Berita Acara</h1>
-        <p class="hero-subtitle">Pilih layanan yang ingin Anda akses di bawah ini.</p>
+        <div>
+          <div class="brand-title">PT PLN (Persero)</div>
+          <div class="brand-sub">Portal Terpadu K3 &amp; BA</div>
+        </div>
       </div>
 
-      <div class="session-box">
-        <div class="session-name" id="userNama">Memuat...</div>
-        <div class="session-meta" id="userNip">-</div>
-        <div class="session-meta" id="userUnit">-</div>
-        <button type="button" class="btn btn-sm btn-outline-light mt-2 py-1 px-3" style="font-size: 0.75rem;" onclick="logoutUser()">
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu Utama</div>
+
+        <button type="button" class="menu-item-btn active" data-page="page-beranda" onclick="bukaHalaman('page-beranda', 'Beranda & Profil Akun', this)">
+          <span class="menu-label-left">🏠 <span>Beranda</span></span>
+        </button>
+
+        <!-- GRUP: INVENTARIS ALAT K3 -->
+        <button type="button" class="menu-group-toggle open" onclick="toggleSubmenu('sub-k3', this)">
+          <span class="menu-label-left">🧰 <span>Inventaris Alat K3</span></span>
+          <span class="menu-arrow">▶</span>
+        </button>
+        <div class="submenu-list open" id="sub-k3">
+          <button type="button" class="submenu-btn" data-page="page-k3-input" onclick="bukaHalaman('page-k3-input', 'Input Alat Kerja K3', this)">
+            + Input Alat K3
+          </button>
+          <button type="button" class="submenu-btn" data-page="page-k3-daftar" onclick="bukaHalaman('page-k3-daftar', 'Daftar & Monitoring Alat K3', this)">
+            Daftar Alat K3
+          </button>
+          <button type="button" class="submenu-btn" data-page="page-k3-riwayat" onclick="bukaHalaman('page-k3-riwayat', 'Riwayat Pemeriksaan K3', this)">
+            Riwayat Pemeriksaan
+          </button>
+        </div>
+
+        <!-- GRUP: BERITA ACARA -->
+        <button type="button" class="menu-group-toggle open" onclick="toggleSubmenu('sub-ba', this)">
+          <span class="menu-label-left">📄 <span>Berita Acara</span></span>
+          <span class="menu-arrow">▶</span>
+        </button>
+        <div class="submenu-list open" id="sub-ba">
+          <button type="button" class="submenu-btn" data-page="page-ba-input" onclick="bukaHalaman('page-ba-input', 'Input Berita Acara', this)">
+            + Input Berita Acara
+          </button>
+          <button type="button" class="submenu-btn" data-page="page-ba-daftar" onclick="bukaHalaman('page-ba-daftar', 'Arsip Berita Acara', this)">
+            Arsip Berita Acara
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-name" id="sidebarUserNama">Memuat...</div>
+        <div class="user-mini-nip" id="sidebarUserNip">NIP: -</div>
+        <button type="button" class="btn btn-sm btn-outline-light w-100 mt-2 py-1" style="font-size: 0.76rem;" onclick="logoutUser()">
           Keluar / Logout
         </button>
       </div>
-    </header>
+    </aside>
 
-    <!-- Menu Utama -->
-    <section class="menu-grid">
-      <a href="alatk3.html" id="linkAlatK3" class="menu-card">
-        <div>
-          <div class="menu-icon">🧰</div>
-          <h2>Inventaris Alat Kerja K3</h2>
-          <p>Input alat baru, monitoring masa expired, riwayat pemeriksaan, dashboard analisa data, dan export laporan Excel/PDF.</p>
+    <!-- KONTEN UTAMA -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-mobile-menu" onclick="toggleSidebar(true)">☰ Menu</button>
+          <h1 class="h6 fw-bold mb-0" id="topbarTitle">Beranda &amp; Profil Akun</h1>
         </div>
-        <span class="menu-cta">Buka Inventaris K3 →</span>
-      </a>
+        <div class="small text-muted fw-medium d-none d-sm-block" id="topbarUnit">-</div>
+      </header>
 
-      <a href="berita-acara.html" id="linkBeritaAcara" class="menu-card">
-        <div>
-          <div class="menu-icon ba">📄</div>
-          <h2>Berita Acara</h2>
-          <p>Pembuatan, pengelolaan, dan pengarsipan dokumen Berita Acara terintegrasi dengan data personel pada database.</p>
-        </div>
-        <span class="menu-cta" style="color:#b45309;">Buka Berita Acara →</span>
-      </a>
-    </section>
+      <main class="content-container">
+        <!-- PAGE: BERANDA -->
+        <section id="page-beranda" class="page-view active">
+          <div class="panel-card">
+            <h2 class="h5 fw-bold mb-1">Selamat Datang</h2>
+            <p class="text-muted small mb-4">Gunakan menu di sidebar kiri untuk memilih sub-menu dan mengisi form input.</p>
 
-    <!-- Detail Profil User Aktif -->
-    <section class="info-card">
-      <div class="fw-bold small text-dark">Informasi Akun Aktif</div>
-      <div class="info-grid">
-        <div class="info-item">
-          <div class="info-label">PUSAT</div>
-          <div class="info-value" id="detailPusat">-</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">UIT</div>
-          <div class="info-value" id="detailUit">-</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">UPT</div>
-          <div class="info-value" id="detailUpt">-</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">ULTG</div>
-          <div class="info-value" id="detailUltg">-</div>
-        </div>
-        <div class="info-item" style="grid-column: 1 / -1;">
-          <div class="info-label">Jabatan</div>
-          <div class="info-value" id="detailJabatan">-</div>
-        </div>
-      </div>
-    </section>
-  </main>
+            <div class="info-grid">
+              <div class="info-box"><div class="info-label">Nama</div><div class="info-value" id="detailNama">-</div></div>
+              <div class="info-box"><div class="info-label">NIP</div><div class="info-value" id="detailNip">-</div></div>
+              <div class="info-box"><div class="info-label">Pusat</div><div class="info-value" id="detailPusat">-</div></div>
+              <div class="info-box"><div class="info-label">UIT</div><div class="info-value" id="detailUit">-</div></div>
+              <div class="info-box"><div class="info-label">UPT</div><div class="info-value" id="detailUpt">-</div></div>
+              <div class="info-box"><div class="info-label">ULTG</div><div class="info-value" id="detailUltg">-</div></div>
+              <div class="info-box" style="grid-column: 1 / -1;"><div class="info-label">Jabatan</div><div class="info-value" id="detailJabatan">-</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: INPUT ALAT K3 -->
+        <section id="page-k3-input" class="page-view">
+          <div class="panel-card">
+            <h2 class="h5 fw-bold mb-1">Input Alat Kerja K3</h2>
+            <p class="text-muted small mb-4">Isi data alat kerja K3 baru di bawah ini.</p>
+            <form id="formInputK3" onsubmit="simpanSementara(event, 'notifK3', 'Data Alat K3')">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nama Barang *</label>
+                  <input type="text" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Merk</label>
+                  <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Tipe</label>
+                  <input type="text" class="form-control">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Serial Number</label>
+                  <input type="text" class="form-control">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Tanggal Expired</label>
+                  <input type="date" class="form-control">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Kondisi</label>
+                  <select class="form-select">
+                    <option value="Baik">Baik</option>
+                    <option value="Kurang Baik">Kurang Baik / Perlu Perbaikan</option>
+                    <option value="Rusak">Rusak / Tidak Layak</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Keterangan</label>
+                  <textarea class="form-control" rows="2"></textarea>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <div id="notifK3" class="small fw-semibold"></div>
+                <button type="submit" class="btn btn-accent px-4">Simpan Alat K3</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PAGE: DAFTAR ALAT K3 -->
+        <section id="page-k3-daftar" class="page-view">
+          <div class="panel-card">
+            <h2 class="h5 fw-bold mb-1">Daftar Alat K3</h2>
+            <p class="text-muted small mb-0">Hubungkan tabel ini ke endpoint API Google Sheets `Sheet1` / `Alat K3` Anda.</p>
+          </div>
+        </section>
+
+        <!-- PAGE: RIWAYAT PEMERIKSAAN -->
+        <section id="page-k3-riwayat" class="page-view">
+          <div class="panel-card">
+            <h2 class="h5 fw-bold mb-1">Input Riwayat Pemeriksaan</h2>
+            <p class="text-muted small mb-4">Catat hasil inspeksi atau pemeliharaan alat K3.</p>
+            <form id="formInputRiwayat" onsubmit="simpanSementara(event, 'notifRiwayat', 'Riwayat Pemeriksaan')">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nama Alat / Serial Number *</label>
+                  <input type="text" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Tanggal *</label>
+                  <input type="date" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Kondisi Hasil *</label>
+                  <select class="form-select" required>
+                    <option value="Baik">Baik</option>
+                    <option value="Perlu Perbaikan">Perlu Perbaikan</option>
+                    <option value="Rusak">Rusak / Tidak Layak</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Temuan &amp; Tindakan</label>
+                  <textarea class="form-control" rows="2"></textarea>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <div id="notifRiwayat" class="small fw-semibold"></div>
+                <button type="submit" class="btn btn-accent px-4">Simpan Riwayat</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PAGE: INPUT BERITA ACARA -->
+        <section id="page-ba-input" class="page-view">
+          <div class="panel-card">
+            <h2 class="h5 fw-bold mb-1">Input Berita Acara</h2>
+            <p class="text-muted small mb-4">Buat data Berita Acara baru.</p>
+            <form id="formInputBA" onsubmit="simpanSementara(event, 'notifBA', 'Berita Acara')">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nomor Berita Acara *</label>
+                  <input type="text" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Tanggal *</label>
+                  <input type="date" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Jenis BA</label>
+                  <select class="form-select">
+                    <option value="Pemeriksaan">Pemeriksaan</option>
+                    <option value="Serah Terima">Serah Terima</option>
+                    <option value="Kejadian / Gangguan">Kejadian / Gangguan</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Perihal / Judul Berita Acara *</label>
+                  <input type="text" class="form-control" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Uraian Singkat</label>
+                  <textarea class="form-control" rows="3"></textarea>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <div id="notifBA" class="small fw-semibold"></div>
+                <button type="submit" class="btn btn-accent px-4">Simpan Berita Acara</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PAGE: ARSIP BERITA ACARA -->
+        <section id="page-ba-daftar" class="page-view">
+          <div class="panel-card">
+            <h2 class="h5 fw-bold mb-1">Arsip Berita Acara</h2>
+            <p class="text-muted small mb-0">Daftar arsip Berita Acara akan tampil di sini setelah terhubung ke sheet Berita Acara.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script>
     const SESI_LOGIN_STORAGE_KEY = 'k3_madiun_user_session_v1';
@@ -329,10 +631,12 @@
           return;
         }
 
-        document.getElementById('userNama').textContent = user.nama || '-';
-        document.getElementById('userNip').textContent = 'NIP: ' + (user.nip || '-');
-        document.getElementById('userUnit').textContent = [user.upt, user.ultg].filter(Boolean).join(' • ') || '-';
+        document.getElementById('sidebarUserNama').textContent = user.nama || '-';
+        document.getElementById('sidebarUserNip').textContent = 'NIP: ' + (user.nip || '-');
+        document.getElementById('topbarUnit').textContent = [user.upt, user.ultg].filter(Boolean).join(' • ') || user.pusat || '-';
 
+        document.getElementById('detailNama').textContent = user.nama || '-';
+        document.getElementById('detailNip').textContent = user.nip || '-';
         document.getElementById('detailPusat').textContent = user.pusat || '-';
         document.getElementById('detailUit').textContent = user.uit || '-';
         document.getElementById('detailUpt').textContent = user.upt || '-';
@@ -342,6 +646,38 @@
         localStorage.removeItem(SESI_LOGIN_STORAGE_KEY);
         window.location.replace('index.html');
       }
+    }
+
+    function toggleSubmenu(id, btn) {
+      const list = document.getElementById(id);
+      if (!list) return;
+      list.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+
+    function toggleSidebar(buka) {
+      document.getElementById('sidebar').classList.toggle('open', buka);
+      document.getElementById('sidebarBackdrop').classList.toggle('open', buka);
+    }
+
+    function bukaHalaman(pageId, judul, tombol) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+
+      document.getElementById('topbarTitle').textContent = judul;
+
+      document.querySelectorAll('.menu-item-btn, .submenu-btn').forEach(b => b.classList.remove('active'));
+      if (tombol) tombol.classList.add('active');
+
+      toggleSidebar(false);
+    }
+
+    function simpanSementara(e, notifId, label) {
+      e.preventDefault();
+      const el = document.getElementById(notifId);
+      el.className = 'small fw-semibold text-success';
+      el.textContent = label + ' siap dikirim (hubungkan ke action Apps Script Anda).';
     }
 
     function logoutUser() {
