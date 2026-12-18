@@ -344,6 +344,9 @@
       word-break: break-word;
     }
 
+    .print-dokumentasi-section {
+      margin-top: 22px;
+    }
     .print-foto-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -376,6 +379,16 @@
       .layout-wrapper, .loading-overlay, .detail-alat-overlay, .confirm-overlay, .sidebar-backdrop { display: none !important; }
       #printArea { display: block !important; width: 100%; }
       #printArea .ba-doc-sheet { border: none; padding: 0; border-radius: 0; }
+      .print-dokumentasi-section {
+        page-break-before: always;
+        break-before: page;
+        margin-top: 0;
+      }
+      .print-dokumentasi-section .print-section-label {
+        margin-top: 0;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
     }
 
     .loading-overlay {
@@ -2155,7 +2168,7 @@
         <div class="print-section-label">Uraian Pelaksanaan:</div>
         <div class="print-uraian">${esc(d.uraian || '')}</div>
         ${ttdHtml ? `<div class="print-ttd-grid">${ttdHtml}</div>` : ''}
-        ${fotoHtml ? `<div class="print-section-label">Dokumentasi Foto:</div><div class="print-foto-grid">${fotoHtml}</div>` : ''}
+        ${fotoHtml ? `<div class="print-dokumentasi-section"><div class="print-section-label">Dokumentasi Foto:</div><div class="print-foto-grid">${fotoHtml}</div></div>` : ''}
       </div>`;
     }
 
