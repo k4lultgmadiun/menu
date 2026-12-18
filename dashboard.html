@@ -516,6 +516,11 @@
             <span id="badgeTotalBA" class="badge rounded-pill bg-info text-dark">0</span>
           </button>
         </div>
+
+        <!-- MENU PEMBUKUAN (KHUSUS ROOT - SHEET "uud") -->
+        <button type="button" class="menu-item-btn" id="navPembukuan" style="display:none;" onclick="bukaHalaman('page-pembukuan', 'Pembukuan (UUD)', this); muatDataPembukuan();">
+          <span class="menu-label-left">📒 <span>Pembukuan</span></span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -995,6 +1000,120 @@
             </div>
           </div>
         </section>
+
+        <!-- 9. PEMBUKUAN (KHUSUS ROOT - SHEET "uud") -->
+        <section id="page-pembukuan" class="page-view">
+          <div class="row g-3 mb-3">
+            <div class="col-6 col-lg-3">
+              <div class="kpi-card">
+                <div class="kpi-label">Saldo Akhir</div>
+                <div class="kpi-value text-primary" id="pbSaldo">Rp 0</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="kpi-card">
+                <div class="kpi-label">Total Masuk (In)</div>
+                <div class="kpi-value text-success" id="pbTotalIn">Rp 0</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="kpi-card">
+                <div class="kpi-label">Total Keluar (Out)</div>
+                <div class="kpi-value text-danger" id="pbTotalOut">Rp 0</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="kpi-card">
+                <div class="kpi-label">Total Transaksi</div>
+                <div class="kpi-value" id="pbTotalCount">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div id="pbEditBanner" class="alert alert-warning d-none justify-content-between align-items-center py-2 px-3 mb-3">
+              <span class="small fw-semibold">✏️ Mode Edit Transaksi No. <strong id="pbEditNoLabel">-</strong></span>
+              <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2" onclick="pbBatalEdit()">Batal Edit</button>
+            </div>
+            <h2 class="h6 fw-bold mb-3">Input Transaksi Pembukuan</h2>
+            <form id="formPembukuan" onsubmit="pbSimpan(event)">
+              <input type="hidden" id="pbEditRow" value="">
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label class="form-label">Tanggal *</label>
+                  <input type="datetime-local" id="pbTanggal" class="form-control" required>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">Jenis *</label>
+                  <select id="pbJenis" class="form-select" required>
+                    <option value="In">In (Masuk)</option>
+                    <option value="Out">Out (Keluar)</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Jumlah (Rp) *</label>
+                  <input type="number" id="pbJumlah" class="form-control" min="0" step="1" placeholder="2750000" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Pos Anggaran *</label>
+                  <input type="text" id="pbPosAnggaran" class="form-control" list="pbPosList" placeholder="Contoh: ULTG Madiun" required>
+                  <datalist id="pbPosList"></datalist>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Keterangan *</label>
+                  <input type="text" id="pbKeterangan" class="form-control" placeholder="Contoh: Dana masuk dari mas aria" required>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+                <div id="pbStatusMsg" class="small fw-semibold"></div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-outline-secondary" onclick="pbBatalEdit()">Reset</button>
+                  <button type="submit" id="pbBtnSubmit" class="btn btn-accent px-4">Simpan Transaksi</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h2 class="h6 fw-bold mb-0">Data Pembukuan (Sheet: uud)</h2>
+              <button type="button" class="btn btn-sm btn-outline-accent" onclick="muatDataPembukuan()">Refresh</button>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-5"><input type="search" id="pbFilterCari" class="form-control" placeholder="Cari keterangan / pos anggaran..." oninput="pbRenderTable()"></div>
+              <div class="col-md-3">
+                <select id="pbFilterJenis" class="form-select" onchange="pbRenderTable()">
+                  <option value="">Semua Jenis</option>
+                  <option value="In">In (Masuk)</option>
+                  <option value="Out">Out (Keluar)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <select id="pbFilterPos" class="form-select" onchange="pbRenderTable()">
+                  <option value="">Semua Pos Anggaran</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover table-custom align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>NO</th>
+                    <th>TANGGAL</th>
+                    <th>JENIS</th>
+                    <th>KETERANGAN</th>
+                    <th class="text-end">JUMLAH</th>
+                    <th>POS ANGGARAN</th>
+                    <th class="text-center" style="width: 90px;">AKSI</th>
+                  </tr>
+                </thead>
+                <tbody id="pbTableBody">
+                  <tr><td colspan="7" class="text-center text-muted py-4">Memuat data pembukuan...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -1068,6 +1187,28 @@
     let baActiveDetail = null;
     let baExistingPhotos = [];
     let baNewPhotos = [];
+
+    // State Pembukuan (khusus root)
+    let pbDataCache = [];
+
+    function isRootUser_() {
+      if (!userAktif) return false;
+      const checks = [
+        userAktif.role,
+        userAktif.level,
+        userAktif.akses,
+        userAktif.username,
+        userAktif.nip,
+        userAktif.nama,
+        userAktif.jabatan
+      ].map(v => String(v || '').trim().toLowerCase());
+      return checks.includes('root');
+    }
+
+    function formatRupiah_(n) {
+      const num = Number(n || 0);
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
 
     function tampilConfirmHapus(judul, pesanHtml) {
       return new Promise(resolve => {
@@ -1226,6 +1367,17 @@
         baLoadMasterGI();
         baLoadMasterUser();
         baLoadRiwayat();
+
+        const navPb = document.getElementById('navPembukuan');
+        if (navPb) {
+          if (isRootUser_()) {
+            navPb.style.display = 'flex';
+            pbSetDefaultTanggal_();
+            muatDataPembukuan();
+          } else {
+            navPb.style.display = 'none';
+          }
+        }
       } catch (e) {
         localStorage.removeItem(SESI_LOGIN_STORAGE_KEY);
         window.location.replace('index.html');
@@ -2251,11 +2403,185 @@
     });
 
     // =========================================================================
+    // PEMBUKUAN (KHUSUS ROOT - SHEET "uud")
+    // =========================================================================
+    function pbSetDefaultTanggal_() {
+      const el = document.getElementById('pbTanggal');
+      if (!el) return;
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      el.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    function pbToDatetimeLocal_(str) {
+      const s = String(str || '').trim();
+      if (!s) return '';
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+      if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}T${iso[4]}:${iso[5]}`;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+      return '';
+    }
+
+    async function muatDataPembukuan() {
+      if (!isRootUser_()) return;
+      try {
+        const res = await callApi({ action: 'get_pembukuan' });
+        pbDataCache = Array.isArray(res.data) ? res.data : [];
+        pbUpdatePosOptions_();
+        pbRenderTable();
+      } catch (e) {
+        document.getElementById('pbTableBody').innerHTML =
+          '<tr><td colspan="7" class="text-center text-danger py-4">Gagal memuat data pembukuan.</td></tr>';
+      }
+    }
+
+    function pbUpdatePosOptions_() {
+      const posSet = [...new Set(pbDataCache.map(r => r.posAnggaran).filter(Boolean))].sort();
+      const dl = document.getElementById('pbPosList');
+      if (dl) dl.innerHTML = posSet.map(p => `<option value="${esc(p)}">`).join('');
+      const sel = document.getElementById('pbFilterPos');
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">Semua Pos Anggaran</option>' +
+          posSet.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+        if (posSet.includes(prev)) sel.value = prev;
+      }
+    }
+
+    function pbRenderTable() {
+      const q = (document.getElementById('pbFilterCari').value || '').toLowerCase();
+      const fJenis = document.getElementById('pbFilterJenis').value;
+      const fPos = document.getElementById('pbFilterPos').value;
+
+      const list = pbDataCache.filter(r => {
+        if (fJenis && String(r.jenis).toLowerCase() !== fJenis.toLowerCase()) return false;
+        if (fPos && r.posAnggaran !== fPos) return false;
+        if (q && ![r.no, r.tanggal, r.jenis, r.keterangan, r.posAnggaran].join(' ').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      let totalIn = 0, totalOut = 0;
+      list.forEach(r => {
+        const j = String(r.jenis || '').toLowerCase();
+        if (j === 'in') totalIn += Number(r.jumlah || 0);
+        else if (j === 'out') totalOut += Number(r.jumlah || 0);
+      });
+
+      document.getElementById('pbTotalIn').textContent = formatRupiah_(totalIn);
+      document.getElementById('pbTotalOut').textContent = formatRupiah_(totalOut);
+      document.getElementById('pbSaldo').textContent = formatRupiah_(totalIn - totalOut);
+      document.getElementById('pbTotalCount').textContent = list.length;
+
+      const tbody = document.getElementById('pbTableBody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Belum ada data pembukuan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => {
+        const idx = pbDataCache.indexOf(r);
+        const isIn = String(r.jenis).toLowerCase() === 'in';
+        return `<tr>
+          <td>${esc(r.no)}</td>
+          <td class="text-nowrap">${esc(r.tanggal)}</td>
+          <td><span class="badge ${isIn ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}">${esc(r.jenis)}</span></td>
+          <td>${esc(r.keterangan)}</td>
+          <td class="text-end fw-semibold ${isIn ? 'text-success' : 'text-danger'} text-nowrap">${formatRupiah_(r.jumlah)}</td>
+          <td>${esc(r.posAnggaran)}</td>
+          <td class="text-center text-nowrap"><div class="d-inline-flex gap-1">
+            <button type="button" class="btn-icon btn-icon-edit" title="Edit" onclick="pbMulaiEdit(${idx})">✏️</button>
+            <button type="button" class="btn-icon btn-icon-del" title="Hapus" onclick="pbHapus(${idx})">🗑</button>
+          </div></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function pbMulaiEdit(idx) {
+      const r = pbDataCache[idx];
+      if (!r) return;
+      document.getElementById('pbEditRow').value = r.rowNumber;
+      document.getElementById('pbEditNoLabel').textContent = r.no;
+      document.getElementById('pbEditBanner').classList.remove('d-none');
+      document.getElementById('pbEditBanner').classList.add('d-flex');
+      document.getElementById('pbTanggal').value = pbToDatetimeLocal_(r.tanggal);
+      document.getElementById('pbJenis').value = String(r.jenis).toLowerCase() === 'out' ? 'Out' : 'In';
+      document.getElementById('pbJumlah').value = r.jumlah;
+      document.getElementById('pbPosAnggaran').value = r.posAnggaran;
+      document.getElementById('pbKeterangan').value = r.keterangan;
+      document.getElementById('pbBtnSubmit').textContent = 'Simpan Perubahan';
+      document.getElementById('pbStatusMsg').textContent = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pbBatalEdit() {
+      document.getElementById('pbEditRow').value = '';
+      document.getElementById('pbEditBanner').classList.add('d-none');
+      document.getElementById('pbEditBanner').classList.remove('d-flex');
+      document.getElementById('pbBtnSubmit').textContent = 'Simpan Transaksi';
+      document.getElementById('formPembukuan').reset();
+      pbSetDefaultTanggal_();
+    }
+
+    async function pbSimpan(e) {
+      e.preventDefault();
+      if (!isRootUser_()) return;
+      const editRow = document.getElementById('pbEditRow').value;
+      const isEdit = !!editRow;
+      document.getElementById('loadingScreen').classList.add('active');
+      try {
+        const res = await callApi({
+          action: isEdit ? 'edit_pembukuan' : 'simpan_pembukuan',
+          rowNumber: editRow,
+          tanggal: document.getElementById('pbTanggal').value,
+          jenis: document.getElementById('pbJenis').value,
+          keterangan: document.getElementById('pbKeterangan').value.trim(),
+          jumlah: Number(document.getElementById('pbJumlah').value || 0),
+          posAnggaran: document.getElementById('pbPosAnggaran').value.trim()
+        });
+        const st = document.getElementById('pbStatusMsg');
+        st.className = res.status === 'success' ? 'small fw-semibold text-success' : 'small fw-semibold text-danger';
+        st.textContent = res.message || '';
+        if (res.status === 'success') {
+          pbBatalEdit();
+          await muatDataPembukuan();
+        }
+      } finally {
+        document.getElementById('loadingScreen').classList.remove('active');
+      }
+    }
+
+    async function pbHapus(idx) {
+      const r = pbDataCache[idx];
+      if (!r) return;
+      const yakin = await tampilConfirmHapus(
+        'Hapus Transaksi?',
+        `Transaksi No. <strong>${esc(r.no)}</strong> (${esc(r.keterangan)} - ${formatRupiah_(r.jumlah)}) akan dihapus.`
+      );
+      if (!yakin) return;
+      document.getElementById('loadingScreen').classList.add('active');
+      try {
+        const res = await callApi({ action: 'hapus_pembukuan', rowNumber: r.rowNumber });
+        if (res.status === 'success') await muatDataPembukuan();
+        else alert(res.message || 'Gagal menghapus transaksi.');
+      } finally {
+        document.getElementById('loadingScreen').classList.remove('active');
+      }
+    }
+
+    // =========================================================================
     // NAVIGASI UMUM
     // =========================================================================
     function toggleSubmenu(id, btn) { document.getElementById(id).classList.toggle('open'); btn.classList.toggle('open'); }
     function toggleSidebar(buka) { document.getElementById('sidebar').classList.toggle('open', buka); document.getElementById('sidebarBackdrop').classList.toggle('open', buka); }
     function bukaHalaman(pageId, judul, tombol) {
+      if (pageId === 'page-pembukuan' && !isRootUser_()) {
+        alert('Menu Pembukuan hanya untuk user root.');
+        return;
+      }
       document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
       document.getElementById(pageId).classList.add('active');
       document.getElementById('topbarTitle').textContent = judul;
